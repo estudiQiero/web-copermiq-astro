@@ -34,6 +34,15 @@
 // ni en la comparativa (no es un plan que se "elija" como tal, es el
 // estado inicial por el que pasa todo el mundo) — se explica en el copy
 // de HeroCta, no aquí.
+//
+// Gestoría por plan (2026-09-08, a petición de Miq, addenda de la sesión
+// de la app del 2026-09-06): la fila única de "modelos fiscales" que
+// había se desglosa por plan, alineado con PlanComparison.astro (grupo
+// "Gestoría", antes "Ayuda fiscal"): Basic = resumen simple del IVA
+// trimestral; Pro = + modelos 303 y 130; Premium = + modelo 390, libros
+// registro y calendario fiscal con avisos. La antigua fila suelta
+// "Libros registro (facturas emitidas y recibidas)" en Premium queda
+// absorbida dentro de esa nueva "Gestoría avanzada", en vez de ir aparte.
 import PlanComparison from './PlanComparison.astro';
 
 const APP_URL = 'https://app.copermiq.com';
@@ -48,6 +57,7 @@ const plans = [
     features: [
       'Facturas y presupuestos ilimitados',
       'Registro de gastos con IVA e IRPF',
+      'Gestoría básica (resumen simple del IVA trimestral)',
       'Panel con tus números al día',
       'Copia de seguridad manual',
     ],
@@ -67,6 +77,8 @@ const plans = [
       'Facturas sin pie de página',
       'Copias de seguridad automáticas',
       'Categorías de gastos personalizables',
+      'Modelos trimestrales 303 (IVA) y 130 (IRPF)',
+      'Avisos de fechas fiscales',
     ],
     cta: { label: 'Mejorar a Pro', kind: 'checkout', plan: 'subscription' },
     highlight: true,
@@ -82,7 +94,7 @@ const plans = [
     features: [
       'Todo lo de Pro',
       'Personalización de la interfaz',
-      'Libros registro (facturas emitidas y recibidas)',
+      'Gestoría avanzada (modelo 390, libros registro y calendario fiscal con avisos)',
       'Soporte prioritario',
     ],
     cta: { label: 'Mejorar a Premium', kind: 'checkout', plan: 'premium' },

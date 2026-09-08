@@ -61,10 +61,36 @@ const groups = [
     ],
   },
   {
-    title: 'Ayuda fiscal',
+    // Rename 2026-09-08, a petición de Miq (addenda de la sesión de la app
+    // del 2026-09-06): "Ayuda fiscal" pasa a llamarse "Gestoría", y la fila
+    // única "Modelos 303 / 130 / 390" se desglosa en 4 filas — la app
+    // también reorganizó esto en 3 subpestañas (Documentos fiscales, Libros
+    // registro, Calendario) y de paso aclaró el reparto real por plan, que
+    // no era el que había aquí antes (los 3 modelos estaban en CHECK para
+    // los 3 planes). Reparto confirmado por Miq el 2026-09-08:
+    // Resumen simple IVA trimestral → Basic; Modelo 303 y Modelo 130 →
+    // Pro y Premium; Modelo 390 → solo Premium. Libros registro no cambia
+    // (sigue exclusivo de Premium). Se quita el matiz "(ayuda orientativa)"
+    // de las etiquetas cortas de la tabla — ese matiz legal ya vive en su
+    // propia pregunta de /preguntas-frecuentes ("¿Esto sustituye la
+    // presentación oficial ante Hacienda?").
+    //
+    // Calendario fiscal (2026-09-08, a petición de Miq): la addenda de la
+    // app decía que esta función nueva "no está detrás de ningún plan de
+    // pago — visible para todos". Miq decide gatearla de cara al público
+    // de todos modos ("La app esta aun en producción y nadie la tiene. No
+    // pasa nada."): Basic no la tiene, Pro solo recibe los avisos (sin la
+    // vista de calendario), Premium tiene las dos cosas. Cuando la app
+    // implemente este reparto real, esto ya queda alineado.
+    title: 'Gestoría',
     rows: [
-      { label: 'Modelos 303 / 130 / 390 (ayuda orientativa)', free: CHECK, sub: CHECK, premium: CHECK },
+      { label: 'Resumen simple IVA trimestral', free: CHECK, sub: CHECK, premium: CHECK },
+      { label: 'Modelo 303 (IVA)', free: DASH, sub: CHECK, premium: CHECK },
+      { label: 'Modelo 130 (IRPF)', free: DASH, sub: CHECK, premium: CHECK },
+      { label: 'Modelo 390 (resumen anual)', free: DASH, sub: DASH, premium: CHECK },
       { label: 'Libros registro (facturas emitidas y recibidas)', free: DASH, sub: DASH, premium: CHECK },
+      { label: 'Avisos de fechas fiscales', free: DASH, sub: CHECK, premium: CHECK },
+      { label: 'Calendario fiscal (vista anual)', free: DASH, sub: DASH, premium: CHECK },
     ],
   },
   {

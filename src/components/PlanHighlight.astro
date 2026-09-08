@@ -17,6 +17,14 @@
 // - Premium: las que solo tiene Premium (DASH también en Pro).
 // Precios (1,95 €/mes y 8,95 €/mes) tomados de Pricing.astro.
 //
+// Gestoría por plan (2026-09-08, a petición de Miq): las filas sueltas
+// de PlanComparison ("Modelo 303", "Modelo 130", "Modelo 390", "Libros
+// registro") se resumen aquí en 2 bullets de venta en vez de calcarse
+// una a una — Pro: "Modelos trimestrales 303 (IVA) y 130 (IRPF)";
+// Premium: "Gestoría avanzada (modelo 390, libros registro y calendario
+// fiscal con avisos)", que sustituye al bullet suelto que antes solo
+// mencionaba libros registro. Mismo criterio en Pricing.astro.
+//
 // Corrección 2026-08-22 (mismo día): la primera entrega inventó los
 // mockups de la derecha (un interruptor turquesa + campos que no existen,
 // y cifras/campos distintos en el panel de Premium) en vez de ceñirse a
@@ -71,15 +79,17 @@ const content = {
       'PDF sin pie de marca "generado con Copermiq"',
       'Categorías de gasto personalizables',
       'Copia de seguridad automática (por email)',
+      'Modelos trimestrales 303 (IVA) y 130 (IRPF)',
+      'Avisos de fechas fiscales',
     ],
   },
   premium: {
     pill: 'Plan Premium · 8,95 €/mes',
     heading: 'Con Premium, todo eso y más',
     description:
-      'Para quien quiere ir un paso más allá: libros registro listos para tu gestor, personalización completa y soporte prioritario.',
+      'Para quien quiere ir un paso más allá: gestoría avanzada, personalización completa y soporte prioritario.',
     features: [
-      'Libros registro (facturas emitidas y recibidas)',
+      'Gestoría avanzada (modelo 390, libros registro y calendario fiscal con avisos)',
       { text: 'Escáner de gasto con IA (rellena el gasto con foto)', badge: 'En proceso' },
       'Gestor avanzado de clientes (ERP)',
       'Colores de marca personalizables',
