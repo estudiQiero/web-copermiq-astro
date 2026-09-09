@@ -77,11 +77,11 @@ import Footer from '../components/Footer.astro';
                   <th data-sort="email">Usuario <span class="admin-sort-indicator"></span></th>
                   <th class="admin-col-center" title="Se marca sola cuando el usuario confirma su alta por email; el admin puede forzarla a mano si el correo no le llegó.">2F Ok</th>
                   <th>Nota</th>
+                  <th data-sort="lastSignIn" title="auth.users.last_sign_in_at — misma fecha/hora que el propio usuario ve en su panel de Cuenta">Última conexión <span class="admin-sort-indicator"></span></th>
                   <th data-sort="plan">Plan <span class="admin-sort-indicator"></span></th>
                   <th class="admin-col-center" data-sort="interval">Periodicidad <span class="admin-sort-indicator"></span></th>
                   <th class="admin-col-center" data-sort="totalPaid" title="Total real pagado en Stripe desde que se dio de alta">Total pagado <span class="admin-sort-indicator"></span></th>
                   <th data-sort="since">Desde <span class="admin-sort-indicator"></span></th>
-                  <th data-sort="lastSignIn" title="auth.users.last_sign_in_at — misma fecha/hora que el propio usuario ve en su panel de Cuenta">Última conexión <span class="admin-sort-indicator"></span></th>
                   <th class="admin-col-center" data-sort="renews">Renueva <span class="admin-sort-indicator"></span></th>
                   <th class="admin-col-center"><span class="sr-only">Acciones</span></th>
                   <th class="admin-col-lock"><span class="sr-only">Bloqueo</span></th>
@@ -562,6 +562,7 @@ import Footer from '../components/Footer.astro';
               ${disabledAttr}
             />
           </td>
+          <td>${lastSignInLabel}</td>
           <td>
             ${isSelfAdmin
               ? '<span class="admin-plan-fixed admin-plan-select--admin">ADMIN</span>'
@@ -570,7 +571,6 @@ import Footer from '../components/Footer.astro';
           <td class="admin-col-center">${escapeHtml(periodLabel)}</td>
           <td class="admin-col-center">${escapeHtml(totalPaidLabel)}</td>
           <td>${sinceLabel}</td>
-          <td>${lastSignInLabel}</td>
           <td class="admin-col-center">${renewsLabel}</td>
           <td>
             <div class="admin-table-actions">
@@ -1002,8 +1002,17 @@ import Footer from '../components/Footer.astro';
     applyLanguage(currentPrefs.language);
   }
 
+  // 2026-09-09, a petición de Miq: año en 2 cifras y sin segundos (antes
+  // toLocaleString('es-ES') sin opciones sacaba el año completo y HH:MM:SS).
   function formatDateTime(value) {
-    return value ? new Date(value).toLocaleString('es-ES') : '—';
+    if (!value) return '—';
+    return new Date(value).toLocaleString('es-ES', {
+      day: '2-digit',
+      month: '2-digit',
+      year: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+    });
   }
 
   async function loadAccount() {
