@@ -1553,7 +1553,7 @@ body.has-content-dark #row-unlock-overlay{
   box-shadow:var(--shadow); padding:28px;
 }
 #account-main .wrap{ max-width:1320px; }
-.admin-panel-title{ font-size:19px; margin:0 0 8px; }
+.admin-panel-title{ font-size:18px; margin:0 0 8px; }
 /* Franja de recuento ("Se muestran X usuarios…") — de punta a punta del
    panel (bordes negativos para atravesar el padding de .admin-panel),
    entre dos líneas finas, en vez de un párrafo suelto. Sustituye al aviso
@@ -1561,16 +1561,22 @@ body.has-content-dark #row-unlock-overlay{
 .admin-users-summary{
   margin:14px -28px 22px; padding:12px 28px;
   border-top:1px solid var(--paper-line); border-bottom:1px solid var(--paper-line);
-  font-size:13px; color:var(--ink-faint);
+  font-size:12px; color:var(--ink-faint);
 }
 .admin-table-wrap{ overflow-x:auto; }
-.admin-table{ width:100%; border-collapse:collapse; font-size:13.5px; }
+.admin-table{ width:100%; border-collapse:collapse; font-size:12.5px; }
 .admin-table th{
-  text-align:left; font-size:11.5px; text-transform:uppercase; letter-spacing:0.04em;
+  text-align:left; font-size:10.5px; text-transform:uppercase; letter-spacing:0.04em;
   color:var(--ink-faint); font-weight:600; padding:0 14px 10px; white-space:nowrap;
 }
 .admin-table th[data-sort]{ cursor:pointer; user-select:none; transition:color .15s ease; }
 .admin-table th[data-sort]:hover{ color:var(--ink); }
+/* 2026-09-09, a petición de Miq: los títulos de columna pasan de texto a
+   icono (el texto real solo queda para lectores de pantalla, en
+   .sr-only) — el "qué es" se explica con el `title` del propio <th>,
+   que el navegador despliega al pasar el cursor por encima, sin JS. */
+.admin-table th svg{ width:15px; height:15px; display:inline-block; vertical-align:middle; }
+.admin-table th .admin-sort-indicator{ vertical-align:middle; }
 .admin-col-center{ text-align:center; }
 /* `.admin-table th` de arriba ya fija text-align:left con más especificidad
    (clase + elemento) que `.admin-col-center` sola (una clase) — sin este
@@ -1579,7 +1585,7 @@ body.has-content-dark #row-unlock-overlay{
    la clase; en "Acciones"/"Bloqueo" no se notaba por no tener texto
    visible. 2026-08-28, a petición de Miq. */
 .admin-table th.admin-col-center{ text-align:center; }
-.admin-sort-indicator{ display:inline-block; width:9px; font-size:9px; color:var(--ink); }
+.admin-sort-indicator{ display:inline-block; width:9px; font-size:8px; color:var(--ink); }
 .admin-table td{
   padding:12px 10px; color:var(--ink-soft); white-space:nowrap;
 }
@@ -1595,7 +1601,7 @@ body.has-content-dark #row-unlock-overlay{
   margin-bottom:18px;
 }
 .admin-search{
-  font-family:inherit; font-size:13.5px; padding:9px 14px; border-radius:10px;
+  font-family:inherit; font-size:12.5px; padding:9px 14px; border-radius:10px;
   border:1px solid var(--paper-line); background:var(--paper); color:var(--ink);
   min-width:220px; flex:1 1 220px;
   transition:border-color .15s ease, background .15s ease;
@@ -1603,22 +1609,22 @@ body.has-content-dark #row-unlock-overlay{
 .admin-search:focus{ outline:none; border-color:var(--accent); background:var(--white); }
 .admin-filter-chips{ display:inline-flex; flex-wrap:wrap; gap:6px; }
 .admin-filter-chip{
-  font-family:inherit; font-size:12.5px; font-weight:600; padding:7px 14px; border-radius:999px;
+  font-family:inherit; font-size:11.5px; font-weight:600; padding:7px 14px; border-radius:999px;
   color:var(--ink-faint); background:var(--paper); border:1px solid var(--paper-line); cursor:pointer;
   transition:background .15s ease, color .15s ease, border-color .15s ease;
 }
 .admin-filter-chip.is-active{ background:var(--navy); color:var(--navy-text); border-color:var(--navy); }
-.admin-action-message{ min-height:18px; font-size:13px; color:var(--ink-faint); margin:0 0 12px; }
+.admin-action-message{ min-height:18px; font-size:12px; color:var(--ink-faint); margin:0 0 12px; }
 .admin-action-message.error{ color:var(--stamp-red); }
 
 .admin-badge{
-  display:inline-block; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.03em;
+  display:inline-block; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.03em;
   padding:2px 8px; border-radius:999px; margin-left:6px; vertical-align:middle;
 }
 .admin-badge-pending{ background:var(--stamp-red); color:#fff; }
 
 .admin-note-input{
-  font-family:inherit; font-size:12.5px; padding:6px 10px; border-radius:8px;
+  font-family:inherit; font-size:11.5px; padding:6px 10px; border-radius:8px;
   border:1px solid var(--paper-line); background:var(--paper); color:var(--ink);
   width:150px; max-width:100%;
   transition:border-color .15s ease, background .15s ease;
@@ -1631,7 +1637,7 @@ body.has-content-dark #row-unlock-overlay{
    que es desplegable. */
 .admin-plan-select{
   appearance:none; -webkit-appearance:none; -moz-appearance:none;
-  font-family:inherit; font-size:12.5px; font-weight:600; cursor:pointer;
+  font-family:inherit; font-size:11.5px; font-weight:600; cursor:pointer;
   padding:6px 26px 6px 14px; border-radius:999px; border:1px solid transparent;
   background-repeat:no-repeat; background-position:right 10px center; background-size:9px 6px;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23ffffff'/%3E%3C/svg%3E");
@@ -1653,13 +1659,13 @@ body.has-content-dark #row-unlock-overlay{
    combina con .admin-plan-select--admin para el color. 2026-08-28, a
    petición de Miq: "tal y como está, de color azul". */
 .admin-plan-fixed{
-  display:inline-block; font-family:inherit; font-size:12.5px; font-weight:600;
+  display:inline-block; font-family:inherit; font-size:11.5px; font-weight:600;
   padding:6px 14px; border-radius:999px; letter-spacing:0.02em;
 }
 
 .admin-table-actions{ display:flex; align-items:center; justify-content:center; gap:8px; }
 .admin-approve-btn{
-  font-family:inherit; font-size:12px; font-weight:600; padding:5px 11px; border-radius:999px;
+  font-family:inherit; font-size:11px; font-weight:600; padding:5px 11px; border-radius:999px;
   border:1px solid var(--accent-deep); background:transparent; color:var(--accent-deep); cursor:pointer;
   white-space:nowrap;
   transition:background .15s ease, border-color .15s ease, color .15s ease;
@@ -1709,7 +1715,7 @@ body.has-content-dark #row-unlock-overlay{
 .admin-confirmed-checkbox{ width:17px; height:17px; cursor:pointer; accent-color:var(--accent-deep); }
 .admin-confirmed-checkbox:disabled{ cursor:not-allowed; opacity:.6; }
 
-.row-unlock-error{ color:var(--stamp-red); font-size:13.5px; margin:-6px 0 4px; }
+.row-unlock-error{ color:var(--stamp-red); font-size:12.5px; margin:-6px 0 4px; }
 
 /* ---------- Auth modal ---------- */
 .auth-overlay{
