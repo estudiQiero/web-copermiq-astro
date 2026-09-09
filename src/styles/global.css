@@ -686,99 +686,70 @@ section{ padding:96px 0; }
   margin-top:auto; margin-bottom:auto;
 }
 
-/* ---------- Bandas de plan (Pro / Premium) ----------
-   Van seguidas justo después de Funciones (que ahora muestra el plan
-   Basic, antes "Gratis" — rename 2026-08-31, ver Pricing.astro), para
-   contar los 3 planes de un tirón: Basic → Pro → Premium — a
-   petición de Miq del 2026-08-22. Colores NO inventados: son los mismos
-   tokens que ya usa el panel de admin para identificar cada plan
-   (.admin-plan-select--suscripcion/--premium más abajo en este archivo):
-   gris #C7CDD6/#2B3138 para Pro ("el color de la etiqueta del plan Pro,
-   que es gris"), dorado #D9B45C/#463205 para Premium ("a ver como
-   queda", aunque en el PDF se veía verde). Deliberadamente NO reutiliza
-   `.tinted-section` — esa clase la recolorea en bloque el script de
-   Customization.astro (compartido con la página de FAQ), así que
-   reutilizarla aquí habría hecho que estas bandas cambiasen de color
-   solas junto con esa demo. */
-.plan-highlight{ padding:72px 0; }
-/* Corrección 2026-08-22 — Miq: "que las secciones premium y pro no fuesen
-   100% ancho, que esten dentro de una capsula como la de empieza hoy, pero
-   con sus colores." Antes el fondo de color vivía directamente en el
-   `<section>` (igual que hacía `Security.astro` antes de pasar a franja
-   completa el 21/08) y ocupaba todo el ancho del viewport. Ahora el color
-   vive en `.plan-highlight-card`, una cápsula redondeada con sombra
-   (mismo `--radius-lg`/`--shadow` que ya usa `.final-cta .card`) contenida
-   dentro del `.wrap` de 1140px — el fondo de la página alrededor queda
-   visible a los lados, igual que en "Empieza hoy". Los colores en sí NO
-   cambian (gris `#C7CDD6` para Pro, dorado `#D9B45C` para Premium, los
-   mismos tokens del panel de admin que ya se documentó de dónde salen). */
-.plan-highlight-card{
-  border-radius:var(--radius-lg);
-  box-shadow:var(--shadow);
-  padding:56px 48px;
+/* ---------- Funciones Pro / Funciones Premium ----------
+   Rediseño completo 2026-09-09, a petición de Miq — sustituye por entero
+   las antiguas "bandas de plan" (cápsula de color con lista de 4 features
+   + mockup a un lado) por dos secciones a todo el ancho del viewport,
+   mismo patrón de franja completa que ya usan `Security.astro` o
+   `.pricing-hero`: fondo "tenue" (versión muy aclarada) de los mismos
+   tokens de color que identifican cada plan en el panel de admin — gris
+   `#C7CDD6` para Pro, dorado `#D9B45C` para Premium
+   (`.admin-plan-select--suscripcion/--premium` más abajo en este
+   archivo) — sobre el que destacan las tarjetas `.capsula` blancas, el
+   mismo criterio que ya usa `#funciones` (página con tinte suave +
+   tarjetas blancas encima).
+   El contenido pasa de "4 features en lista + mockup" a un grid de
+   cápsulas (icono + título + texto opcional, igual que Funciones) seguido
+   de un bloque "Además…" con una checklist secundaria de funciones más
+   pequeñas, sin cápsula propia — ver `PlanHighlight.astro` para el
+   detalle completo de qué cambia y por qué.
+   Todas las clases antiguas quedaban sin uso tras este cambio y se
+   eliminan de aquí: `.plan-highlight-card`, `.plan-highlight-pill`,
+   `.plan-highlight-inner`, `.plan-highlight-copy`, `.plan-highlight-visual`
+   y todas las `.ph-mock*` (mockups de "factura periódica" y "libro
+   registro"). El `.plan-highlight-list` de 2×2 con icono grande también
+   se sustituye por la checklist nueva, más pequeña, de "Además…". */
+.plan-highlight{ padding:88px 0; }
+.plan-highlight-pro{ background:#F2F4F7; }
+.plan-highlight-premium{ background:#FBF3E2; }
+.plan-highlight .section-head{ margin-bottom:44px; }
+
+.plan-highlight-grid{
+  display:grid; grid-template-columns:repeat(4, 1fr); gap:24px;
+  align-items:stretch;
 }
-.plan-highlight-pro .plan-highlight-card{ background:#C7CDD6; color:#2B3138; }
-.plan-highlight-premium .plan-highlight-card{ background:#D9B45C; color:#463205; }
-.plan-highlight-inner{ display:flex; align-items:center; gap:56px; }
-.plan-highlight-premium .plan-highlight-inner{ flex-direction:row-reverse; }
-.plan-highlight-copy{ flex:1 1 0; min-width:0; }
-.plan-highlight-visual{ flex:1 1 0; min-width:0; display:flex; justify-content:center; }
-.plan-highlight-pill{
-  display:inline-block; font-size:12.5px; font-weight:700; text-transform:uppercase;
-  letter-spacing:0.04em; padding:5px 14px; border-radius:999px; margin-bottom:16px;
-  background:rgba(255,255,255,0.55);
+/* Reutiliza literalmente `.capsula`/`.capsula-icono`/`.capsula-titulo`/
+   `.capsula-texto` de Funciones (ver más arriba) para que las tarjetas de
+   Pro y Premium sean visualmente la misma familia — pero al vivir fuera
+   de `#funciones`, sus variables de color (`--card-bg`, `--text-title`,
+   `--text-body`, `--icon-bg-*`) no aplican aquí, así que se fijan de
+   nuevo: blanco para la tarjeta, tokens globales del sitio para el texto,
+   y el gris/dorado de siempre (mismo de la etiqueta de cada plan) para
+   el icono. */
+.plan-highlight-grid .capsula{ background:#fff; }
+.plan-highlight-grid .capsula-titulo{ color:var(--ink); }
+.plan-highlight-grid .capsula-texto{ color:var(--ink-soft); }
+.plan-highlight-pro .capsula-icono{ background:#C7CDD6; color:#2B3138; }
+.plan-highlight-premium .capsula-icono{ background:#D9B45C; color:#463205; }
+
+.plan-highlight-ademas{ max-width:760px; margin:40px auto 0; text-align:center; }
+.plan-highlight-ademas-title{
+  font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em;
+  color:var(--ink-soft); margin:0 0 18px;
 }
-.plan-highlight-copy h2{ font-size:30px; margin:0 0 14px; }
-.plan-highlight-copy > p{ font-size:15.5px; line-height:1.6; opacity:0.85; margin:0 0 24px; max-width:440px; }
-/* Rejilla de 2 columnas — así viene en la captura real que pasó Miq (2
-   columnas × 2 filas en Pro y en Premium), no una lista vertical de 4. */
-.plan-highlight-list{ display:grid; grid-template-columns:1fr 1fr; column-gap:28px; row-gap:14px; }
-.plan-highlight-list li{ display:flex; align-items:flex-start; gap:10px; font-size:14.5px; font-weight:500; line-height:1.5; }
+/* Checklist secundaria (funciones más pequeñas, sin cápsula propia): se
+   reparte en columnas flexibles (mínimo 220px) dentro de un bloque
+   centrado en la página, en vez del grid fijo 2×2 con icono grande que
+   tenía la versión anterior — aquí el icono es pequeño (17px, igual que
+   ya usaba esta misma clase antes del rediseño). */
+.plan-highlight-list{
+  display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+  gap:12px 28px; text-align:left;
+}
+.plan-highlight-list li{ display:flex; align-items:flex-start; gap:10px; font-size:14.5px; font-weight:500; line-height:1.5; color:var(--ink); }
 .plan-highlight-list svg{ width:17px; height:17px; margin-top:2px; flex-shrink:0; }
-
-.ph-mock{
-  width:100%; max-width:400px;
-  background:var(--card);
-  border-radius:var(--radius-lg);
-  padding:26px;
-  box-shadow:var(--shadow-lg);
-  color:var(--ink);
-}
-.ph-mock-title{ font-size:14px; font-weight:700; margin-bottom:16px; }
-
-/* --- Mockup de Pro: checkbox "factura periódica" + 2 desplegables ---
-   Reconstruido 2026-08-22 sobre la captura real (antes tenía un
-   interruptor turquesa inventado y un campo "Próxima emisión" que no
-   está en la captura de Miq). */
-.ph-checkbox-row{ display:flex; align-items:flex-start; gap:12px; margin-bottom:20px; }
-.ph-checkbox{
-  width:20px; height:20px; border-radius:5px; flex-shrink:0; margin-top:1px;
-  background:var(--navy); display:flex; align-items:center; justify-content:center;
-}
-.ph-checkbox svg{ width:13px; height:13px; color:#fff; }
-.ph-checkbox-label{ font-size:14.5px; font-weight:600; color:var(--ink); line-height:1.4; }
-.ph-fields-row{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
-.ph-field{ display:flex; flex-direction:column; gap:6px; }
-.ph-field-label{ font-size:12.5px; font-weight:600; color:var(--ink-soft); }
-.ph-field-select{
-  display:flex; align-items:center; justify-content:space-between; gap:6px;
-  border:1px solid var(--paper-line); border-radius:9px; padding:10px 12px;
-  font-size:13.5px; color:var(--ink); background:var(--card);
-}
-.ph-field-select svg{ width:12px; height:12px; color:var(--ink-faint); flex-shrink:0; }
-
-/* --- Mockup de Premium: panel "Libro registro" con desglose + total --- */
-.ph-mock-line{ display:flex; align-items:center; justify-content:space-between; padding:9px 0; font-size:13.5px; color:var(--ink-soft); }
-.ph-mock-divider{ border:none; border-top:1px solid var(--paper-line); margin:2px 0; }
-.ph-mock-total{ display:flex; align-items:center; justify-content:space-between; padding-top:12px; font-size:15px; font-weight:700; color:var(--ink); }
-.ph-mock-actions{ display:flex; gap:10px; margin-top:18px; }
-.ph-mock-btn{
-  flex:1; text-align:center; font-size:12.5px; font-weight:600; padding:10px 8px; border-radius:9px;
-  background:var(--card); border:1px solid var(--paper-line); color:var(--navy);
-}
-/* Corregido 2026-08-22: el botón de PDF es navy sólido en la captura real
-   (no turquesa) — mismo motivo que `.fmock-btn`/`.fmock-action-btn-primary`. */
-.ph-mock-btn-primary{ border-color:var(--navy); background:var(--navy); color:var(--navy-text); }
+.plan-highlight-pro .plan-highlight-list svg{ color:#5B6673; }
+.plan-highlight-premium .plan-highlight-list svg{ color:#8A6A1E; }
 
 /* ---------- Precios (/precios) ----------
    Fondo gris oscuro a todo el ancho del viewport (2026-08-23, ver token
@@ -1808,8 +1779,7 @@ body.has-content-dark #row-unlock-overlay{
   .hero-visual img{ width:220px; }
   .hero-copy h1{ font-size:32px; }
   .funciones-grid{ grid-template-columns:1fr 1fr; }
-  .plan-highlight-inner, .plan-highlight-premium .plan-highlight-inner{ flex-direction:column; gap:36px; }
-  .plan-highlight-copy > p{ max-width:none; }
+  .plan-highlight-grid{ grid-template-columns:1fr 1fr; }
   .pricing-grid{ grid-template-columns:1fr; max-width:440px; margin-left:auto; margin-right:auto; }
   .how-grid{ grid-template-columns:1fr; }
   .security-band{ padding:56px 0; }
@@ -1822,9 +1792,7 @@ body.has-content-dark #row-unlock-overlay{
 @media (max-width: 560px){
   section{ padding:64px 0; }
   .funciones-grid{ grid-template-columns:1fr; }
-  .plan-highlight-card{ padding:32px 24px; }
-  .plan-highlight-list{ grid-template-columns:1fr; }
-  .ph-fields-row{ grid-template-columns:1fr; }
+  .plan-highlight-grid{ grid-template-columns:1fr; }
   .hero-copy h1{ font-size:28px; }
   .auth-modal{ padding:28px 22px; }
   /* En pantallas estrechas el logotipo grande (icono + "Copermiq") no cabe

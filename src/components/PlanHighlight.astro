@@ -1,64 +1,49 @@
 ---
-// Banda de plan (Pro o Premium), justo después de Funciones (que ahora
-// explica también Basic, antes "Gratis" — ver Pricing.astro) — a
-// petición de Miq del 2026-08-22, a partir de las páginas 2 y 3 de su PDF
-// de mockups: "Estas 3 secciones deben ir seguidas pues te muestran los 3
-// planes desde el gratis hasta el premium." (Reorden 2026-08-31: ya no va
-// seguido de Vista previa, que sube a justo después de HeroCta — ver
-// index.astro). Fondos NO
-// inventados: gris #C7CDD6 para Pro y dorado #D9B45C para Premium son los
-// mismos tokens que ya usa .admin-plan-select--suscripcion/--premium en el
-// panel de admin (ver global.css) — Miq pidió "el color de la etiqueta del
-// plan Pro" y un dorado "a ver como queda" en vez del navy/verde del PDF.
+// Secciones "Funciones Pro" y "Funciones Premium" — rediseño completo
+// 2026-09-09, a petición de Miq, que sustituye por entero la versión
+// anterior (cápsula de color dentro de .wrap, con un mockup a un lado
+// tipo "captura de pantalla" y una lista de 4 funciones al otro).
 //
-// Las funciones listadas salen de PlanComparison.astro (la fuente
-// verificada de qué trae cada plan), no son una lista nueva inventada:
-// - Pro: las que en esa tabla pasan de DASH (Basic) a CHECK (Pro).
-// - Premium: las que solo tiene Premium (DASH también en Pro).
-// Precios (1,95 €/mes y 8,95 €/mes) tomados de Pricing.astro.
+// Qué cambia y por qué:
+// 1) De cápsula a sección a todo lo ancho: antes el color de plan vivía
+//    en `.plan-highlight-card`, una tarjeta redondeada contenida dentro
+//    del `.wrap` de 1140px (decisión del 2026-08-22, "que no sea 100%
+//    ancho, que esté dentro de una cápsula"). Miq pide ahora justo lo
+//    contrario: el `<section>` ocupa todo el ancho del viewport, con un
+//    fondo de color "tenue" (mucho más claro que el gris/dorado vivo que
+//    ya se usaba para las etiquetas de plan) — mismo patrón de franja
+//    completa que ya usan `Security.astro` o `.pricing-hero`.
+// 2) De "lista de 4 + mockup" a "grid de cápsulas", como en Funciones:
+//    en vez de una columna de texto con checklist a un lado y una
+//    maqueta visual (`.ph-mock-*`) al otro, cada plan pasa a tener un
+//    grid de tarjetas `.capsula` (icono + título + texto opcional) igual
+//    de fondo que las de `Features.astro`, seguido de un bloque "Además…"
+//    con la checklist secundaria (funciones más pequeñas, sin cápsula
+//    propia) — todas las clases `.ph-mock-*`, `.plan-highlight-card`,
+//    `.plan-highlight-pill`, `.plan-highlight-visual` y el checklist de
+//    2×2 con icono grande quedan sin uso, eliminadas de global.css.
+// 3) Colores: se mantienen los mismos tokens de siempre para los iconos
+//    de cada plan (gris `#C7CDD6`/`#2B3138` para Pro, dorado
+//    `#D9B45C`/`#463205` para Premium — los mismos que ya usa el panel
+//    de admin para identificar cada plan) — lo nuevo es el fondo "tenue"
+//    de la sección entera, una versión muy aclarada de ese mismo tono,
+//    para que las tarjetas blancas destaquen encima (mismo criterio que
+//    `#funciones`: página con tinte suave, tarjetas blancas).
+// 4) Contenido: los textos de las cápsulas y de "Además…" son
+//    literalmente los que dio Miq — donde una función venía como una
+//    sola frase corta (p.ej. "Facturas periódicas / recurrentes."), la
+//    cápsula se queda solo con título, sin inventar un párrafo de
+//    relleno; donde dio título + frase explicativa (p.ej. "Modelos
+//    Fiscales 303 y 130. Descarga los modelos trimestrales..."), se
+//    separan en título + `capsula-texto`.
 //
-// Gestoría por plan (2026-09-08, a petición de Miq): las filas sueltas
-// de PlanComparison ("Modelo 303", "Modelo 130", "Modelo 390", "Libros
-// registro") se resumen aquí en 2 bullets de venta en vez de calcarse
-// una a una — Pro: "Modelos trimestrales 303 (IVA) y 130 (IRPF)";
-// Premium: "Gestoría avanzada (modelo 390, libros registro y calendario
-// fiscal con avisos)", que sustituye al bullet suelto que antes solo
-// mencionaba libros registro. Mismo criterio en Pricing.astro.
-//
-// Corrección 2026-08-22 (mismo día): la primera entrega inventó los
-// mockups de la derecha (un interruptor turquesa + campos que no existen,
-// y cifras/campos distintos en el panel de Premium) en vez de ceñirse a
-// las capturas reales que pasó Miq. Aviso explícito de Miq: "debes
-// ceñirte a la gráfica que te proporciono, si no te lo pido expresamente
-// [...] no puedes inventarte graficas porque estamos intentando vender
-// bien el producto". Reconstruido pixel a pixel sobre el PDF real (ver
-// comentarios en el marcado de abajo) — los botones de acción también
-// pasan a navy sólido, no turquesa ("los botones color turquesa no
-// existen, de momento, en la app"). La rejilla de funciones (features)
-// también pasa de lista vertical a 2 columnas, tal cual la captura.
-//
-// Mockup de Pro (página 2 del PDF): checkbox "Esta factura es periódica"
-// + 2 desplegables (Frecuencia/Cliente) — sin barra de título, sin
-// interruptor y sin campo "Próxima emisión" (ninguno de los 3 estaba en
-// la captura real).
-// Mockup de Premium (página 3): desglose Base imponible / Cuota IVA
-// repercutida / Retenciones IRPF + total en negrita, botones Excel/CSV
-// (contorno) + PDF (navy sólido) — antes tenía campos y cifras
-// inventados ("Periodo", "Facturas incluidas", "Base + IVA" combinados).
-//
-// Corrección 2026-08-22 (misma tarde) — de franja a cápsula: Miq pidió
-// "que las secciones premium y pro no fuesen 100% ancho, que esten dentro
-// de una capsula como la de empieza hoy, pero con sus colores". Antes el
-// fondo de color vivía en el propio `<section>` (franja a todo el ancho
-// del viewport, mismo patrón que tenía `Security.astro` antes del 21/08).
-// Ahora vive en un nuevo `.plan-highlight-card` dentro del `.wrap` de
-// siempre (1140px máx.) — mismo `border-radius`/`box-shadow` que ya usa
-// `.final-cta .card` ("Empieza hoy"), así que visualmente es la misma
-// familia de cápsula. Los colores en sí no cambiaron, solo dónde se
-// pintan: antes `.plan-highlight-pro`/`.plan-highlight-premium` coloreaban
-// el `<section>` entero, ahora colorean `.plan-highlight-card` (ver
-// `global.css`, selectores `.plan-highlight-pro .plan-highlight-card` /
-// `.plan-highlight-premium .plan-highlight-card`).
+// Pendiente de aclarar con Miq (no bloquea esta entrega): la cápsula
+// "Gestoría avanzada" de Premium menciona el Modelo 347 ("modelos
+// fiscales anuales 390 y 347") — hasta ahora ni `PlanComparison.astro`
+// ni `Pricing.astro` mencionaban el 347 en ningún sitio. Se dice aquí tal
+// cual lo escribió Miq, pero probablemente haya que añadir una fila al
+// comparativo de planes para que no quede como la única mención de esa
+// función en toda la web.
 
 interface Props {
   plan: 'pro' | 'premium';
@@ -67,107 +52,100 @@ interface Props {
 const { plan } = Astro.props;
 
 const CHECK_ICON_PATH = 'M4 10.5L8 14.5L16 6';
+const ICON_ATTRS = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
+
+// Iconos de las cápsulas — mismo estilo de trazo que ya usa Features.astro
+// (viewBox 24×24, stroke currentColor, 1.8px, extremos redondeados).
+const ICONS = {
+  pdf: '<path d="M6 3h9l3 3v15H6z"/><path d="M15 3v3h3"/><path d="M8 12h8M8 15.5h5"/>',
+  repeat: '<path d="M4 7h11a4 4 0 0 1 4 4v1"/><path d="M16 4l3 3-3 3"/><path d="M20 17H9a4 4 0 0 1-4-4v-1"/><path d="M8 20l-3-3 3-3"/>',
+  form: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+  books: '<path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/>',
+  people: '<circle cx="8" cy="8" r="3"/><circle cx="17" cy="8.5" r="2.6"/><path d="M2 20c.7-3.6 3-5.7 6-5.7s5.3 2.1 6 5.7"/><path d="M14.5 20c.5-2.6 2-4.3 4-4.3s3.5 1.7 4 4.3"/>',
+  cloud: '<path d="M7 18a4 4 0 0 1-1-7.9 5 5 0 0 1 9.6-1.9A4.5 4.5 0 0 1 17 18H7z"/>',
+  bell: '<path d="M12 3a5 5 0 0 0-5 5v3.2c0 1-.4 2-1.2 2.7L5 15h14l-.8-1.1a3.8 3.8 0 0 1-1.2-2.7V8a5 5 0 0 0-5-5z"/><path d="M10 18a2 2 0 0 0 4 0"/>',
+};
 
 const content = {
   pro: {
-    pill: 'Plan Pro · 1,95 €/mes',
-    heading: 'Con Pro, además…',
-    description:
-      'Cuando tu actividad crece, Pro añade automatizaciones y un punto más profesional a cada factura — sin dejar de ser sencillo.',
-    features: [
-      'Facturas periódicas / recurrentes',
-      'PDF sin pie de marca "generado con Copermiq"',
-      'Categorías de gasto personalizables',
-      'Copia de seguridad periódica por mail',
-      'Modelos trimestrales 303 (IVA) y 130 (IRPF)',
-      'Avisos de fechas fiscales',
+    eyebrow: 'Funciones Pro',
+    heading: 'Añade herramientas profesionales a tu plan Copermiq Basic',
+    capsulas: [
+      { icono: ICONS.pdf, titulo: 'PDFs libre de pie de marca "Generado con Copermiq"' },
+      { icono: ICONS.repeat, titulo: 'Facturas periódicas / recurrentes' },
+      {
+        icono: ICONS.form,
+        titulo: 'Modelos Fiscales 303 y 130',
+        texto: 'Descarga los modelos trimestrales, con números de casillas oficiales de la AEAT para facilitar la labor de tu gestor, y descarga o compártelo, como PDF, por mail.',
+      },
+      { icono: ICONS.mail, titulo: 'Copia de seguridad periódicas por mail' },
+    ],
+    ademas: [
+      { text: 'Categorías de gasto personalizables' },
+      { text: 'Aviso de fechas fiscales' },
+      { text: 'Noticias e información, en tiempo real, de la AEAT' },
     ],
   },
   premium: {
-    pill: 'Plan Premium · 8,95 €/mes',
-    heading: 'Con Premium, todo eso y más',
-    description:
-      'Para quien quiere ir un paso más allá: gestoría avanzada, personalización completa y soporte prioritario.',
-    features: [
-      'Gestoría avanzada (modelo 390, libros registro y calendario fiscal con avisos)',
-      { text: 'Escáner de gasto con IA (rellena el gasto con foto)', badge: 'En proceso' },
-      'Gestor avanzado de clientes y proveedores (ERP)',
-      'Colores de marca personalizables',
-      'Copias de seguridad en la nube de Google Drive',
-      'Soporte prioritario',
+    eyebrow: 'Funciones Premium',
+    heading: 'Disfruta de funciones exclusivas, para tu seguridad y la de tu negocio',
+    capsulas: [
+      {
+        icono: ICONS.books,
+        titulo: 'Gestoría avanzada',
+        texto: 'Añade los modelos fiscales anuales 390 y 347, más libros contables, para controlar toda tu fiscalidad ante posibles inspecciones de Hacienda.',
+      },
+      {
+        icono: ICONS.people,
+        titulo: 'ERP de clientes y proveedores',
+        texto: 'Realiza búsquedas, ordena por facturación o trabajos realizados, gestiona sus datos, ingresos o gastos, y asigna anotaciones avanzadas con múltiples opciones de control.',
+      },
+      { icono: ICONS.cloud, titulo: 'Copias de seguridad en la nube de Google Drive' },
+      { icono: ICONS.bell, titulo: 'Sistema de noticias, en tiempo real, personalizado' },
+    ],
+    ademas: [
+      { text: 'Calendario Fiscal visual' },
+      { text: 'Colores de marca personalizables' },
+      { text: 'Fondos temáticos' },
+      { text: 'Escáner de gasto con IA (rellena el gasto con foto de tickets o PDFs)', badge: 'En proceso' },
     ],
   },
 }[plan];
 ---
 
-<section class:list={['plan-highlight', plan === 'pro' ? 'plan-highlight-pro' : 'plan-highlight-premium']}>
+<section id={`funciones-${plan}`} class:list={['plan-highlight', plan === 'pro' ? 'plan-highlight-pro' : 'plan-highlight-premium']}>
   <div class="wrap">
-    <div class="plan-highlight-card plan-highlight-inner">
-    <div class="plan-highlight-copy">
-      <span class="plan-highlight-pill">{content.pill}</span>
+    <div class="section-head">
+      <span class="eyebrow">{content.eyebrow}</span>
       <h2>{content.heading}</h2>
-      <p>{content.description}</p>
-      <ul class="plan-highlight-list">
-        {content.features.map((f) => {
-          const feature = typeof f === 'string' ? { text: f, badge: null } : f;
-          return (
-            <li>
-              <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d={CHECK_ICON_PATH} stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-              <span>
-                {feature.text}
-                {feature.badge && <span class="pc-badge-soon">{feature.badge}</span>}
-              </span>
-            </li>
-          );
-        })}
-      </ul>
     </div>
 
-    <div class="plan-highlight-visual">
-      {plan === 'pro' ? (
-        <div class="ph-mock">
-          <div class="ph-checkbox-row">
-            <span class="ph-checkbox">
-              <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M4 10.5L8 14.5L16 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </span>
-            <span class="ph-checkbox-label">Esta factura es periódica (recordarme la siguiente)</span>
-          </div>
-          <div class="ph-fields-row">
-            <div class="ph-field">
-              <span class="ph-field-label">Frecuencia</span>
-              <span class="ph-field-select">
-                <span>Mensual</span>
-                <svg viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </span>
-            </div>
-            <div class="ph-field">
-              <span class="ph-field-label">Cliente</span>
-              <span class="ph-field-select">
-                <span>Estudio Marín</span>
-                <svg viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </span>
-            </div>
-          </div>
+    <div class="plan-highlight-grid">
+      {content.capsulas.map((c) => (
+        <div class="capsula">
+          <div class="capsula-icono" set:html={`<svg ${ICON_ATTRS}>${c.icono}</svg>`} />
+          <h3 class="capsula-titulo">{c.titulo}</h3>
+          {c.texto && <p class="capsula-texto">{c.texto}</p>}
         </div>
-      ) : (
-        <div class="ph-mock">
-          <div class="ph-mock-title">Libro registro — Facturas emitidas</div>
-          <div class="ph-mock-line"><span>Base imponible</span><span>4.180,00 €</span></div>
-          <div class="ph-mock-line"><span>Cuota IVA repercutida</span><span>877,80 €</span></div>
-          <div class="ph-mock-line"><span>Retenciones IRPF</span><span>627,00 €</span></div>
-          <hr class="ph-mock-divider" />
-          <div class="ph-mock-total"><span>Total facturado</span><span>4.430,80 €</span></div>
-          <div class="ph-mock-actions">
-            <span class="ph-mock-btn">↓ Excel/CSV</span>
-            <span class="ph-mock-btn ph-mock-btn-primary">↓ PDF</span>
-          </div>
-        </div>
-      )}
+      ))}
     </div>
+
+    <div class="plan-highlight-ademas">
+      <h4 class="plan-highlight-ademas-title">Además…</h4>
+      <ul class="plan-highlight-list">
+        {content.ademas.map((a) => (
+          <li>
+            <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d={CHECK_ICON_PATH} stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>
+              {a.text}
+              {a.badge && <span class="pc-badge-soon">{a.badge}</span>}
+            </span>
+          </li>
+        ))}
+      </ul>
     </div>
   </div>
 </section>

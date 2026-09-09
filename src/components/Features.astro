@@ -186,21 +186,35 @@
 //   como antes (`margin-top:auto` en los dos, técnica de flexbox: al ser
 //   el único hijo con márgenes `auto` arriba y abajo, el espacio libre
 //   restante de la columna se reparte a partes iguales entre ambos).
+//
+// Actualización 2026-09-09 — a petición de Miq, dentro del rediseño de
+// "Funciones Basic/Pro/Premium" (ver también `PlanHighlight.astro`):
+// eyebrow "Funciones" -> "Funciones Basic" (deja claro desde el título que
+// esta sección es solo el plan Basic, ahora que Pro y Premium tienen sus
+// propias secciones justo debajo); nuevo H2 y nuevo párrafo de intro
+// (texto literal que dio Miq); la cápsula 4 pasa de "Resúmenes fiscales" a
+// "Resumen Fiscal" y su texto se recorta a lo que trae Basic en concreto
+// (el resumen simple del IVA trimestral) — las menciones a los modelos
+// 303/130 (Pro) y 390 (Premium) que antes vivían aquí se trasladan a las
+// nuevas cápsulas de "Modelos Fiscales 303 y 130" (Pro) y "Gestoría
+// avanzada" (Premium) en `PlanHighlight.astro`, en vez de anticiparlas ya
+// en la sección de Basic.
 ---
 
 <section id="funciones">
   <div class="wrap">
     <div class="section-head">
-      <span class="eyebrow">Funciones</span>
-      <h2>Tu app de facturación profesional, libre de costes y escalable.</h2>
+      <span class="eyebrow">Funciones Basic</span>
+      <h2>Tu app de facturación profesional. Libre de costes y escalable.</h2>
       <p>
         Entra a Copermiq de forma libre, sin cargos, de por vida. Trabaja con
         el plan Basic con total libertad. Crea tu base de datos de clientes
-        y proveedores, genera presupuestos, mandalos con tu logo, conviértelos
-        en borradores, factúralos y almacénalos en tus libros. Copermiq te
-        actualiza y muestra, en tiempo real, los números de tu fiscalidad
-        para tenerlo todo siempre controlado, sin sustos. Exporta tus modelos
-        y entrégaselos a tu gestor para su verificación.
+        y proveedores, personaliza todo con tu logotipo, genera presupuestos,
+        conviértelos en borradores, y factúra cuando quieras. Copermiq te
+        actualiza y muestra, en tiempo real, los números básicos de tu
+        fiscalidad para tenerlo todo siempre controlado, sin sustos. Exporta
+        tus datos del trimestre y entrégaselos cómodamente a tu gestor para
+        su verificación.
       </p>
     </div>
 
@@ -254,8 +268,8 @@
             <path d="M4 19V10 M10 19V5 M16 19v-7 M4 19h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </div>
-        <h3 class="capsula-titulo">Resúmenes fiscales</h3>
-        <p class="capsula-texto">Consulta, en cualquier momento, el estado de tus obligaciones fiscales. Con Basic ya tienes el resumen simple del IVA trimestral; sube a Pro para descargar los modelos 303 y 130 listos para tu gestor, y a Premium para el resumen anual —modelo 390—.</p>
+        <h3 class="capsula-titulo">Resumen Fiscal</h3>
+        <p class="capsula-texto">Consulta, en cualquier momento, el estado de tus obligaciones fiscales. Con Basic tienes el resumen simple del IVA trimestral, listo para compartir con tu gestor. Imprímelo en PDF o mándalo por mail con un clic.</p>
         <div class="capsula-captura is-transparent">
           <img src="/images/features/documentos-fiscales.webp" width="1232" height="334" loading="lazy" alt="Documentos fiscales en Copermiq: descarga de modelo 303 (IVA), modelo 130 (IRPF) y modelo 390 (resumen anual)" />
         </div>
