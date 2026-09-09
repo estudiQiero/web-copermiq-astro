@@ -57,7 +57,7 @@ const groups = [
       { label: 'IVA por inversión del sujeto pasivo (proveedores extranjeros)', free: DASH, sub: CHECK, premium: CHECK },
       { label: 'Moneda extranjera en gastos', free: DASH, sub: CHECK, premium: CHECK },
       { label: 'Escáner de gasto con IA (rellena el gasto con foto)', free: DASH, sub: DASH, premium: CHECK, badge: 'En proceso' },
-      { label: 'Gestor avanzado de clientes (ERP)', free: DASH, sub: DASH, premium: CHECK },
+      { label: 'Gestor avanzado de clientes y proveedores (ERP)', free: DASH, sub: DASH, premium: CHECK },
     ],
   },
   {
@@ -94,13 +94,22 @@ const groups = [
     ],
   },
   {
+    // 2026-09-08, a petición de Miq:
+    // - "Datos alojados en la UE (Frankfurt)" se quita de aquí — se
+    //   explicará en su propia sección ("la app está hecha en Europa"),
+    //   todavía por construir. El dato en sí sigue vivo en privacidad.astro.
+    // - Renombradas para que coincida con el rename que ya hizo la app
+    //   ("Copia JSON" → "Copia Basic", ver addenda del 2026-09-06):
+    //   "Copia de seguridad manual (JSON)" → "Copia de seguridad básica";
+    //   "Copia de seguridad automática (email)" → "Copia de seguridad
+    //   periódica por mail". Así, debajo, queda directamente la fila de
+    //   Google Drive, como pidió Miq.
     title: 'Seguridad y cuenta',
     rows: [
       { label: 'Verificación en dos pasos (2FA)', free: CHECK, sub: CHECK, premium: CHECK },
       { label: 'Contraseñas fuertes obligatorias', free: CHECK, sub: CHECK, premium: CHECK },
-      { label: 'Copia de seguridad manual (JSON)', free: CHECK, sub: CHECK, premium: CHECK },
-      { label: 'Copia de seguridad automática (email)', free: DASH, sub: CHECK, premium: CHECK },
-      { label: 'Datos alojados en la UE (Frankfurt)', free: CHECK, sub: CHECK, premium: CHECK },
+      { label: 'Copia de seguridad básica', free: CHECK, sub: CHECK, premium: CHECK },
+      { label: 'Copia de seguridad periódica por mail', free: DASH, sub: CHECK, premium: CHECK },
       { label: 'Copias de seguridad en la nube de Google Drive', free: DASH, sub: DASH, premium: CHECK },
     ],
   },
