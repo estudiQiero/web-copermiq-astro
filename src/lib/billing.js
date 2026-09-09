@@ -124,6 +124,13 @@ export async function getAdminUsersList() {
     plan: u.plan,
     createdAt: u.created_at,
     emailConfirmed: u.email_confirmed ?? false,
+    // last_sign_in_at: pedido a la sesión de la app el 2026-09-09 (misma
+    // addenda que email_confirmed en su día) — auth.users.last_sign_in_at,
+    // igual de dónde sale el "Última conexión" del propio panel de Cuenta
+    // (ver loadAccount() en cuenta.astro). Hasta que lo desplieguen,
+    // `u.last_sign_in_at` llega `undefined` y la columna muestra "—", sin
+    // romper la tabla — mismo patrón defensivo que emailConfirmed.
+    lastSignInAt: u.last_sign_in_at ?? null,
   }));
 }
 

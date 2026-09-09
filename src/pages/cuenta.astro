@@ -81,13 +81,14 @@ import Footer from '../components/Footer.astro';
                   <th class="admin-col-center" data-sort="interval">Periodicidad <span class="admin-sort-indicator"></span></th>
                   <th class="admin-col-center" data-sort="totalPaid" title="Total real pagado en Stripe desde que se dio de alta">Total pagado <span class="admin-sort-indicator"></span></th>
                   <th data-sort="since">Desde <span class="admin-sort-indicator"></span></th>
+                  <th data-sort="lastSignIn" title="auth.users.last_sign_in_at — misma fecha/hora que el propio usuario ve en su panel de Cuenta">Última conexión <span class="admin-sort-indicator"></span></th>
                   <th class="admin-col-center" data-sort="renews">Renueva <span class="admin-sort-indicator"></span></th>
                   <th class="admin-col-center"><span class="sr-only">Acciones</span></th>
                   <th class="admin-col-lock"><span class="sr-only">Bloqueo</span></th>
                 </tr>
               </thead>
               <tbody id="admin-table-body">
-                <tr><td colspan="10" class="admin-table-empty">Cargando…</td></tr>
+                <tr><td colspan="11" class="admin-table-empty">Cargando…</td></tr>
               </tbody>
             </table>
           </div>
@@ -395,6 +396,8 @@ import Footer from '../components/Footer.astro';
         return row.totalPaid ?? null;
       case 'since':
         return row.planSince ?? row.createdAt ?? null;
+      case 'lastSignIn':
+        return row.lastSignInAt ?? null;
       case 'renews':
         return row.currentPeriodEnd ?? null;
       default:
@@ -419,7 +422,7 @@ import Footer from '../components/Footer.astro';
     if (bEmpty) return -1;
 
     let cmp;
-    if (key === 'since' || key === 'renews') {
+    if (key === 'since' || key === 'renews' || key === 'lastSignIn') {
       cmp = new Date(va).getTime() - new Date(vb).getTime();
     } else if (typeof va === 'number' && typeof vb === 'number') {
       cmp = va - vb;
@@ -502,6 +505,10 @@ import Footer from '../components/Footer.astro';
       // tenemos (viene de admin-billing-overview, solo para planes de
       // pago/regalo); si no, la fecha de alta de la cuenta.
       const sinceLabel = formatDate(row.planSince ?? row.createdAt);
+      // Fecha + hora (no solo fecha) porque "última conexión" es un dato
+      // de actividad reciente, donde la hora sí importa — mismo formato
+      // que ya usa el propio panel de Cuenta (formatDateTime, más abajo).
+      const lastSignInLabel = formatDateTime(row.lastSignInAt);
       const planOptions = Object.entries(PLAN_LABELS).map(([value, label]) => (
         `<option value="${value}" ${row.plan === value ? 'selected' : ''}>${escapeHtml(label)}</option>`
       )).join('');
@@ -563,6 +570,7 @@ import Footer from '../components/Footer.astro';
           <td class="admin-col-center">${escapeHtml(periodLabel)}</td>
           <td class="admin-col-center">${escapeHtml(totalPaidLabel)}</td>
           <td>${sinceLabel}</td>
+          <td>${lastSignInLabel}</td>
           <td class="admin-col-center">${renewsLabel}</td>
           <td>
             <div class="admin-table-actions">
@@ -598,7 +606,7 @@ import Footer from '../components/Footer.astro';
 
   async function loadAdminTable() {
     if (!tableBody) return;
-    tableBody.innerHTML = '<tr><td colspan="10" class="admin-table-empty">Cargando…</td></tr>';
+    tableBody.innerHTML = '<tr><td colspan="11" class="admin-table-empty">Cargando…</td></tr>';
     try {
       // Tres llamadas: la lista completa de usuarios (admin-list-users,
       // de la app), el detalle de Stripe para los de pago/regalo
@@ -623,7 +631,7 @@ import Footer from '../components/Footer.astro';
       renderTable();
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'Error cargando los datos.';
-      tableBody.innerHTML = `<tr><td colspan="10" class="admin-table-empty">${escapeHtml(msg)}</td></tr>`;
+      tableBody.innerHTML = `<tr><td colspan="11" class="admin-table-empty">${escapeHtml(msg)}</td></tr>`;
     }
   }
 
