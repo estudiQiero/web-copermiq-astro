@@ -363,8 +363,14 @@ body.has-user-accent .footer-links a:hover{
 .hero-intro .hero-eyebrow{ order:1; align-self:flex-start; }
 .hero-intro h1{ order:2; }
 .hero-intro .lede{ order:3; }
-.hero-copy h1{ font-size:44px; line-height:1.12; margin:18px 0 20px; }
-.hero-copy p.lede{ font-size:18px; color:rgba(233,240,247,0.82); max-width:520px; margin-bottom:32px; }
+/* 2026-11-28 (Miq): H1 de 44px a 36px — con el H1 nuevo, más largo, a 44px
+   ocupaba 4 líneas. El párrafo (.lede) ya estaba en 18px. En móvil siguen
+   mandando los 32px/28px de los @media de abajo. */
+.hero-copy h1{ font-size:36px; line-height:1.12; margin:18px 0 20px; }
+/* 2026-11-28 (Miq): PRUEBA — párrafo del Hero en DM Sans peso 300 (más fina)
+   en vez de Inter. Para volver atrás: quitar font-family y font-weight de
+   esta regla (y DM+Sans del enlace de Google Fonts en Layout.astro). */
+.hero-copy p.lede{ font-family:'DM Sans', 'Inter', system-ui, sans-serif; font-weight:300; font-size:18px; color:rgba(233,240,247,0.82); max-width:520px; margin-bottom:32px; }
 .hero-eyebrow{
   display:inline-flex; align-items:center; gap:8px;
   font-family:'IBM Plex Mono', monospace; font-size:12.5px; letter-spacing:0.06em; text-transform:uppercase;
