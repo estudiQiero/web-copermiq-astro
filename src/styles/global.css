@@ -437,8 +437,26 @@ body.has-user-accent .footer-links a:hover{
   display:grid; grid-template-columns:repeat(3,1fr); gap:18px 32px;
   max-width:980px; width:100%;
 }
-.hero-cta-trust-item{ display:flex; align-items:flex-start; gap:10px; text-align:left; font-size:13.5px; color:rgba(233,240,247,0.65); line-height:1.5; }
-.hero-cta-trust-item svg{ width:16px; height:16px; margin-top:2px; color:var(--accent-bright); flex-shrink:0; }
+/* 2026-11-28 (Miq): texto breve bajo el botón que define "LT" (Lite). */
+.hero-cta-lt-note{
+  max-width:620px; margin:-12px 0 0;
+  font-size:15px; line-height:1.55; color:rgba(233,240,247,0.82);
+}
+.hero-cta-lt-note strong{ color:var(--navy-text); font-weight:700; }
+/* 2026-11-28 (Miq): cada columna lleva un icono propio ANTES del texto
+   (sustituye al tick de 16px de las tres) — columna flex: icono arriba,
+   texto debajo. */
+.hero-cta-trust-item{ display:flex; flex-direction:column; align-items:flex-start; gap:12px; text-align:left; font-size:13.5px; color:rgba(233,240,247,0.65); line-height:1.5; }
+.hero-cta-trust-icon{
+  width:40px; height:40px; border-radius:12px; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+  background:rgba(255,255,255,0.08); color:var(--accent-bright);
+}
+.hero-cta-trust-icon svg{ width:22px; height:22px; }
+.hero-cta-trust-title{
+  display:block; margin-bottom:4px;
+  font-size:15px; font-weight:700; color:var(--navy-text);
+}
 /* 2026-08-31: se quita el estilo de enlace de .hero-cta-trust-item — el
    segundo tick ya no enlaza a ningún JSON descargable (ver HeroCta.astro,
    el contenido ficticio ahora se ofrece integrado en la app). Ningún tick

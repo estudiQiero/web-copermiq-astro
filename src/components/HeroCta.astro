@@ -25,30 +25,59 @@ const APP_URL = 'https://app.copermiq.com';
 // 7pl29i4ep8.json) y las reglas de noindex que llevaba en robots.txt y
 // public/_headers (borrado entero, solo tenía esa regla) se eliminaron
 // del todo, a petición de Miq, al dejar de usarse.
+//
+// 2026-11-28 (Miq) — tres cambios en esta banda:
+// 1) Debajo del botón, antes de las 3 columnas, un texto breve (2 líneas)
+//    que explica qué es la versión LT y qué significa ("Lite", versión
+//    limitada) — hasta ahora LT aparecía en el botón y en las columnas sin
+//    definirse en ningún sitio.
+// 2) Cada columna lleva ahora un icono propio antes del texto (sustituye al
+//    tick de 16px que repetían las tres): móvil/PWA, probeta de prueba y
+//    escudo de cumplimiento — mismo estilo de trazo que el resto del sitio.
+// 3) La 3.ª columna cambia de contenido: titular "Compatible con
+//    Verifactu" + invitación a Pro/Premium + condiciones de suscripción
+//    (texto literal de Miq). Se quita de ahí la frase "Copermiq es gratis de
+//    por vida. Tras la prueba con LT, activa el plan Basic gratuito...",
+//    que ya se dice en la cabecera de Funciones Basic.
 ---
 
 <section class="hero-cta-band">
   <div class="wrap">
     <a class="btn btn-on-navy" href={APP_URL} target="_blank" rel="noopener">Prueba ahora la versión LT</a>
+    <p class="hero-cta-lt-note">
+      <strong>LT</strong> significa <strong>Lite</strong>: la versión limitada de Copermiq, para probarlo todo sin compromiso y sin obligaciones fiscales.
+      Cuando estés listo, pasas a Basic con un clic.
+    </p>
 
     <div class="hero-cta-trust">
       <div class="hero-cta-trust-item">
-        <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M4 10.5L8 14.5L16 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
+        <span class="hero-cta-trust-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="7" y="2.5" width="10" height="19" rx="2.2" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M11 18.5h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </span>
         <span>Para una mejor y completa experiencia de usuario, añade la url de la web —https://app.copermiq.com— a la pantalla de inicio de iPhone o Android, convirtiendo la web en webapp.</span>
       </div>
       <div class="hero-cta-trust-item">
-        <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M4 10.5L8 14.5L16 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
+        <span class="hero-cta-trust-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9.5 3h5 M10.5 3v6.2L5 19a1.6 1.6 0 0 0 1.4 2.4h11.2A1.6 1.6 0 0 0 19 19l-5.5-9.8V3 M8 15h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
         <span>Prueba todas las funciones de Copermiq en la versión LT, sin Verifactu, con datos ficticios. Verás qué rápido empiezas a generar facturas y clientes. ¡Te va a sorprender!</span>
       </div>
       <div class="hero-cta-trust-item">
-        <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M4 10.5L8 14.5L16 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <span>Copermiq es gratis de por vida. Tras la prueba con LT, activa el plan Basic gratuito con Verifactu. Si quieres más funciones, adquiere Pro o Premium para extras opcionales muy asequibles. Suscripción mensual o anual. Sin permanencia.</span>
+        <span class="hero-cta-trust-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 3l7 3v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6z M9 12.2l2 2 4-4.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span>
+          <strong class="hero-cta-trust-title">Compatible con Verifactu</strong>
+          Si quieres más funciones, adquiere Pro o Premium para extras opcionales muy interesantes y prácticos.
+          Suscripción mensual o anual. Muy asequible y sin permanencia.
+        </span>
       </div>
     </div>
   </div>
