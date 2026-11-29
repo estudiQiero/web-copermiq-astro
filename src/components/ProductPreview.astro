@@ -23,7 +23,18 @@
 // que reserva el hueco correcto según cuál de las dos imágenes va a cargar
 // — si no, al ser dos proporciones tan distintas (apaisada vs. vertical),
 // habría un salto de layout (CLS) al cargar.
-const DESKTOP_IMG = { width: 1800, height: 1481 };
+//
+// 2026-11-29 (Miq) — capturas nuevas (1984×2800 escritorio, 996×3076 móvil),
+// con fondo TRANSPARENTE y su propio marco ya dibujado dentro de la imagen
+// (barra de navegador con los 3 puntos y la URL en escritorio; marco de
+// teléfono en móvil, sin cabecera del logo ni menú inferior). Por eso se
+// quita el marco HTML de antes (`.preview-frame` + `.preview-topbar`), que
+// ahora duplicaría la barra, y los `aspect-ratio` del CSS pasan a las
+// proporciones nuevas (si no, las imágenes se verían deformadas). Más
+// detalles de la receta de las capturas: `claude/capturas-web.md` en el
+// proyecto de Claude.
+const DESKTOP_IMG = { width: 1984, height: 2800 };
+const MOBILE_IMG = { width: 996, height: 3076 };
 ---
 
 <section id="vista-previa" class="preview">
@@ -33,25 +44,17 @@ const DESKTOP_IMG = { width: 1800, height: 1481 };
       <h2>Tu negocio, resumido en una sola pantalla</h2>
       <p>Así de directo es Copermiq: el trabajo pendiente, que realmente importa, las próximas facturas y vencimientos que requieren tu atención, arriba. Lo primero es lo primero. Después, relájate viendo, de un vistazo, cómo va tu negocio.</p>
     </div>
-    <div class="preview-frame">
-      <div class="preview-topbar">
-        <span class="preview-dot preview-dot-red"></span>
-        <span class="preview-dot preview-dot-amber"></span>
-        <span class="preview-dot preview-dot-green"></span>
-        <span class="preview-title">app.copermiq.com / inicio</span>
-      </div>
-      <picture>
-        <source media="(max-width: 560px)" srcset="/images/inicio-preview-mobile.webp" />
-        <img
-          src="/images/inicio-preview.webp"
-          alt="Pantalla de Inicio de Copermiq: pendientes de facturar y resumen del año (facturado, IVA, IRPF, gastos y resultado neto)"
-          width={DESKTOP_IMG.width}
-          height={DESKTOP_IMG.height}
-          loading="lazy"
-          class="preview-screenshot"
-        />
-      </picture>
-    </div>
+    <picture class="preview-picture">
+      <source media="(max-width: 560px)" srcset="/images/inicio-preview-mobile.webp" width={MOBILE_IMG.width} height={MOBILE_IMG.height} />
+      <img
+        src="/images/inicio-preview.webp"
+        alt="Pantalla de Inicio de Copermiq: pendientes de facturar y resumen del año (facturado, IVA, IRPF, gastos y resultado neto)"
+        width={DESKTOP_IMG.width}
+        height={DESKTOP_IMG.height}
+        loading="lazy"
+        class="preview-screenshot"
+      />
+    </picture>
     <p class="preview-caption">Captura real de la app — cuenta de ejemplo, datos ficticios.</p>
   </div>
 </section>

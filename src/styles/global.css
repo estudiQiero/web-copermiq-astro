@@ -911,7 +911,10 @@ section{ padding:96px 0; }
    captura distinta, no la misma imagen a otro tamaño — sin esto, el hueco
    reservado antes de cargar usaría la proporción apaisada de escritorio
    y habría un salto de layout al llegar la captura vertical de móvil. */
-.preview-screenshot{ display:block; width:100%; height:auto; aspect-ratio:1800/1481; }
+/* 2026-11-29 (Miq): capturas nuevas con marco propio y fondo transparente
+   (ver ProductPreview.astro) — el ancho máximo lo da `.preview-picture`. */
+.preview-picture{ display:block; max-width:900px; margin:0 auto; }
+.preview-screenshot{ display:block; width:100%; height:auto; aspect-ratio:1984/2800; }
 .kpi-row{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:22px; }
 .kpi{
   border:1px solid var(--paper-line); border-radius:14px; padding:16px;
@@ -1878,7 +1881,8 @@ body.has-content-dark #row-unlock-overlay{
      (ver <picture> en ProductPreview.astro) por debajo de este mismo
      ancho — la proporción es muy distinta a la de escritorio (vertical en
      vez de apaisada), así que el aspect-ratio también cambia aquí. */
-  .preview-screenshot{ aspect-ratio:1159/2910; }
+  .preview-picture{ max-width:340px; }
+  .preview-screenshot{ aspect-ratio:996/3076; }
 }
 
 /* ---------- Banner de consentimiento de cookies (Analytics) ---------- */
