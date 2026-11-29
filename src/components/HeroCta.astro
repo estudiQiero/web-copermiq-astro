@@ -19,6 +19,11 @@
 const APP_URL = 'https://app.copermiq.com';
 // 2026-11-29 (Miq) — el botón pasa de "Prueba ahora la versión LT" a
 // "Inicia tu prueba con la versión LT".
+// 2026-11-29 (Miq) — texto de la columna 2 reescrito: se quita "¡Te va a
+// sorprender!" y se añade que al pasar a facturación real las facturas
+// quedan protegidas con su huella (hash) encadenada, y que los datos
+// ficticios se borran fácilmente. Se evitó a propósito decir "blockchain":
+// la app encadena hashes (VERI*FACTU), no usa una cadena de bloques.
 // 2026-08-31 (Miq) — el segundo tick ya no enlaza a ningún JSON
 // descargable: el contenido ficticio se ofrece ahora integrado en la
 // propia app (todo el que entra en LT se encuentra datos ficticios de
@@ -67,7 +72,7 @@ const APP_URL = 'https://app.copermiq.com';
             <path d="M9.5 3h5 M10.5 3v6.2L5 19a1.6 1.6 0 0 0 1.4 2.4h11.2A1.6 1.6 0 0 0 19 19l-5.5-9.8V3 M8 15h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </span>
-        <span>Prueba todas las funciones de Copermiq en la versión LT, sin Verifactu, con datos ficticios. Verás qué rápido empiezas a generar facturas y clientes. ¡Te va a sorprender!</span>
+        <span>Prueba todas las funciones de Copermiq en la versión LT, sin Verifactu y con datos ficticios. Verás qué rápido empiezas a generar facturas y clientes. Cuando pases a facturación real, tus facturas quedarán protegidas con su huella (hash) encadenada, y podrás borrar los datos ficticios fácilmente.</span>
       </div>
       <div class="hero-cta-trust-item">
         <span class="hero-cta-trust-icon" aria-hidden="true">
