@@ -535,12 +535,17 @@ section{ padding:96px 0; }
 }
 #funciones .eyebrow{ background:var(--eyebrow-bg); color:var(--eyebrow-text); }
 #funciones .section-head{ max-width:760px; }
+/* 2026-11-29 (Miq): H2 de Funciones Basic a 30px (antes 34px, el global de
+   .section-head h2), con salto de línea tras "profesional." (ver
+   Features.astro); y párrafo de intro con interlineado 1.4em (antes
+   heredaba el del body). */
 #funciones .section-head h2{
   font-weight:700;
+  font-size:30px;
   color:var(--text-title);
 }
 #funciones .section-head p{
-  max-width:600px; margin:0 auto; color:var(--text-body);
+  max-width:600px; margin:0 auto; color:var(--text-body); line-height:1.4em;
 }
 
 .funciones-grid{
