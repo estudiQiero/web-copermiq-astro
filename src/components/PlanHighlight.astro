@@ -60,6 +60,9 @@ const ICONS = {
   pdf: '<path d="M6 3h9l3 3v15H6z"/><path d="M15 3v3h3"/><path d="M8 12h8M8 15.5h5"/>',
   repeat: '<path d="M4 7h11a4 4 0 0 1 4 4v1"/><path d="M16 4l3 3-3 3"/><path d="M20 17H9a4 4 0 0 1-4-4v-1"/><path d="M8 20l-3-3 3-3"/>',
   form: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/>',
+  calendar: '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="9" cy="14.5" r="1"/><circle cx="15" cy="14.5" r="1"/>',
+  scan: '<path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M8 9h8M8 12h8M8 15h5"/>',
+  folder: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/>',
   mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
   books: '<path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/>',
   people: '<circle cx="8" cy="8" r="3"/><circle cx="17" cy="8.5" r="2.6"/><path d="M2 20c.7-3.6 3-5.7 6-5.7s5.3 2.1 6 5.7"/><path d="M14.5 20c.5-2.6 2-4.3 4-4.3s3.5 1.7 4 4.3"/>',
@@ -72,19 +75,43 @@ const content = {
     eyebrow: 'Funciones Pro',
     heading: 'Añade herramientas profesionales a tu plan Copermiq Basic',
     capsulas: [
-      { icono: ICONS.pdf, titulo: 'PDFs libre de pie de marca "Generado con Copermiq"' },
-      { icono: ICONS.repeat, titulo: 'Facturas periódicas / recurrentes' },
+      {
+        icono: ICONS.pdf,
+        titulo: 'PDFs libre de pie de marca "Generado con Copermiq"',
+        // 2026-12-06 (Miq): "ya puedes facturar sin marca Copermiq".
+        texto: 'Ya puedes facturar sin la marca de Copermiq: tus PDF salen limpios, solo con tu logotipo y tus datos, listos para enviar a tus clientes.',
+      },
+      {
+        icono: ICONS.repeat,
+        titulo: 'Facturas periódicas / recurrentes',
+        // 2026-12-06 (Miq): texto breve (la imagen se quitó el mismo día; el soporte `imagen` queda disponible). Redactado a partir de cómo funciona la app:
+        // al marcar una factura como periódica se proyectan sus próximas fechas (hasta 1 año
+        // vista) en Borradores e Inicio, y el usuario pulsa «Facturar» en cada una — no se
+        // emiten solas.
+        texto: 'Marca una factura como periódica y elige su frecuencia: mensual, trimestral, semestral, anual o a tu medida. Copermiq te avisa en Inicio y en Borradores de cuándo toca volver a facturarla, con un año de previsión. Solo tienes que pulsar «Facturar».',
+      },
       {
         icono: ICONS.form,
         titulo: 'Modelos Fiscales 303 y 130',
         texto: 'Descarga los modelos trimestrales, con números de casillas oficiales de la AEAT para facilitar la labor de tu gestor, y descarga o compártelo, como PDF, por mail.',
       },
-      { icono: ICONS.mail, titulo: 'Copia de seguridad periódicas por mail' },
+      // 2026-12-06 (Miq): la 4.ª es el calendario fiscal visual (las copias por mail bajaron a "Además…").
+      // El almacén de documentos fiscales es PREMIUM, no Pro (corrección del mismo día).
+      {
+        icono: ICONS.calendar,
+        titulo: 'Calendario fiscal visual',
+        texto: 'Mira todo el año en un calendario visual. Haz clic en las fechas y descubre qué documentos tienes que presentar y cuándo, para no dejar pasar ningún plazo.',
+      },
     ],
+    // 2026-12-06 (Miq): se amplía la lista. «Noticias e información, en tiempo real, de la
+    // AEAT» pasa a «Gestor de noticias fiscales de la Agencia Tributaria» (era la misma idea).
     ademas: [
       { text: 'Categorías de gasto personalizables' },
       { text: 'Aviso de fechas fiscales' },
-      { text: 'Noticias e información, en tiempo real, de la AEAT' },
+      { text: 'Copias de seguridad periódicas por mail' },
+      { text: 'Gestor de noticias fiscales de la Agencia Tributaria' },
+      { text: 'Activar temas' },
+      { text: '2 diseños adicionales de facturas con colores personalizables' },
     ],
   },
   premium: {
@@ -93,22 +120,37 @@ const content = {
     capsulas: [
       {
         icono: ICONS.books,
-        titulo: 'Gestoría avanzada',
-        texto: 'Añade los modelos fiscales anuales 390 y 347, más libros contables, para controlar toda tu fiscalidad ante posibles inspecciones de Hacienda.',
+        // 2026-12-06 (Miq): «Gestoría avanzada» pasa a «Fiscalía avanzada» (incluye 2 modelos más y libros de registro).
+        titulo: 'Fiscalía avanzada',
+        texto: 'Añade los modelos fiscales anuales 390 y 347, más libros de registro, para controlar toda tu fiscalidad ante posibles inspecciones de Hacienda.',
       },
       {
         icono: ICONS.people,
         titulo: 'ERP de clientes y proveedores',
         texto: 'Realiza búsquedas, ordena por facturación o trabajos realizados, gestiona sus datos, ingresos o gastos, y asigna anotaciones avanzadas con múltiples opciones de control.',
       },
-      { icono: ICONS.cloud, titulo: 'Copias de seguridad en la nube de Google Drive' },
-      { icono: ICONS.bell, titulo: 'Sistema de noticias, en tiempo real, personalizado' },
+      // 2026-12-06 (Miq): la 3.ª pasa a ser el escáner de gastos con IA (terminado: sin etiqueta
+      // «En proceso»; escaneos limitados con compra de créditos) y la 4.ª el almacén de documentos fiscales. Las copias en
+      // Google Drive y las noticias bajan a «Además…».
+      {
+        icono: ICONS.scan,
+        titulo: 'Escáner de gastos con IA',
+        texto: 'Haz una foto a un ticket o sube una factura en PDF y la inteligencia artificial lee los datos y rellena el gasto por ti. Tú solo revisas, corriges si hace falta, y guardas.',
+        nota: 'Escaneos limitados. Compra créditos para más escaneos mensuales.', // 2026-12-06 (Miq): en dorado
+      },
+      {
+        icono: ICONS.folder,
+        titulo: 'Almacén gestor de documentos fiscales',
+        texto: 'Guarda en un solo sitio los PDF que te pasa tu gestor y encuéntralos al instante, ordenados por trimestre y año. Busca, etiqueta, edita, visualiza, carga, descarga y elimina tus modelos fiscales muy fácilmente.',
+      },
     ],
     ademas: [
-      { text: 'Calendario Fiscal visual' },
       { text: 'Colores de marca personalizables' },
       { text: 'Fondos temáticos' },
-      { text: 'Escáner de gasto con IA (rellena el gasto con foto de tickets o PDFs)', badge: 'En proceso' },
+      { text: 'Copias de seguridad en la nube de Google Drive' },
+      { text: 'Noticias Avanzadas: Seguridad Social, BOE, etc.' },
+      { text: 'Estadísticas de Compras' },
+      { text: 'Diseño de facturas adicionales gratis' },
     ],
   },
 }[plan];
@@ -125,8 +167,21 @@ const content = {
       {content.capsulas.map((c) => (
         <div class="capsula">
           <div class="capsula-icono" set:html={`<svg ${ICON_ATTRS}>${c.icono}</svg>`} />
-          <h3 class="capsula-titulo">{c.titulo}</h3>
-          {c.texto && <p class="capsula-texto">{c.texto}</p>}
+          <h3 class="capsula-titulo">
+            {c.titulo}
+            {c.badge && <span class="pc-badge-soon">{c.badge}</span>}
+          </h3>
+          {c.texto && (
+            <p class="capsula-texto">
+              {c.texto}
+              {c.nota && <> <span class="ph-nota-dorada">{c.nota}</span></>}
+            </p>
+          )}
+          {c.imagen && (
+            <div class="capsula-captura is-transparent">
+              <img class="zoomable" data-zoom tabindex="0" role="button" aria-label="Ampliar imagen" src={c.imagen.src} width={c.imagen.width} height={c.imagen.height} loading="lazy" alt={c.imagen.alt} />
+            </div>
+          )}
         </div>
       ))}
     </div>
@@ -137,7 +192,7 @@ const content = {
         {content.ademas.map((a) => (
           <li>
             <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d={CHECK_ICON_PATH} stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d={CHECK_ICON_PATH} stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
             <span>
               {a.text}

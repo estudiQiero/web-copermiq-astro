@@ -185,8 +185,17 @@
   // (12px) para que no vaya cambiando de tamaño con cada pixel de scroll,
   // y comprobación al cargar por si la página no arranca en la posición 0
   // (p.ej. al volver atrás con el scroll ya guardado por el navegador).
+  //
+  // 2026-12-06: la cabecera parpadeaba (grande/pequeña en bucle) al quedarse
+  // el scroll cerca del umbral: al encogerse, el contenido sube y el
+  // navegador reajusta el scroll (scroll anchoring), lo que volvía a cruzar
+  // el umbral. Dos arreglos: histéresis (encoge pasados 40px, vuelve a su
+  // tamaño solo al llegar a menos de 4px) y overflow-anchor:none en global.css.
   function updateScrolledState() {
-    siteHeader?.classList.toggle('is-scrolled', window.scrollY > 12);
+    const y = window.scrollY;
+    const scrolled = siteHeader?.classList.contains('is-scrolled') ?? false;
+    if (!scrolled && y > 40) siteHeader?.classList.add('is-scrolled');
+    else if (scrolled && y < 4) siteHeader?.classList.remove('is-scrolled');
   }
   updateScrolledState();
   window.addEventListener('scroll', updateScrolledState, { passive: true });

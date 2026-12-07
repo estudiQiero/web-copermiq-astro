@@ -70,15 +70,19 @@ const plans = [
       monthly: { amount: '1,95 €', period: 'al mes' },
       annual: { amount: '19,95 €', period: 'al año' },
     },
-    description: 'Funciones avanzadas para cuando tu actividad crece. (Lista final de características aún por definir.)',
+    description: 'Funciones avanzadas para cuando tu actividad crece. Da un salto de nivel y empieza ya a gestionar tu negocio como un Profesional.',
     features: [
       'Todo lo del plan Basic',
       'Facturas periódicas / recurrentes',
       'Facturas sin pie de página',
+      '2 diseños de factura adicionales, con colores personalizables',
+      'Presupuestos y facturas en la ficha de cada cliente',
+      'Modelos trimestrales 303 (IVA) y 130 (IRPF)',
+      'Calendario fiscal visual y avisos de fechas fiscales',
+      'Noticias fiscales de la Agencia Tributaria',
       'Copia de seguridad periódica por mail',
       'Categorías de gastos personalizables',
-      'Modelos trimestrales 303 (IVA) y 130 (IRPF)',
-      'Avisos de fechas fiscales',
+      'Temas de color',
     ],
     cta: { label: 'Mejorar a Pro', kind: 'checkout', plan: 'subscription' },
     highlight: true,
@@ -90,11 +94,18 @@ const plans = [
       monthly: { amount: '8,95 €', period: 'al mes' },
       annual: { amount: '95 €', period: 'al año' },
     },
-    description: 'Características exclusivas para quien quiere ir más allá. (Lista final de características aún por definir.)',
+    description: 'Características exclusivas para quien quiere ir más allá en la gestión de su negocio. Mayor información, control y procesado de los datos de la empresa. Soporte prioritario.',
     features: [
       'Todo lo de Pro',
-      'Personalización de la interfaz',
-      'Gestoría avanzada (modelo 390, libros registro y calendario fiscal con avisos)',
+      'Fiscalía avanzada (modelos 390 y 347, y libros de registro)',
+      'Escáner de gastos con IA (con créditos para escanear más)',
+      'Almacén gestor de documentos fiscales',
+      'ERP de clientes y proveedores',
+      'Copias de seguridad en Google Drive',
+      'Noticias avanzadas: Seguridad Social, BOE, etc.',
+      'Estadísticas de Compras',
+      'Diseños de factura adicionales gratis',
+      'Colores de marca y fondos temáticos',
       'Soporte prioritario',
     ],
     cta: { label: 'Mejorar a Premium', kind: 'checkout', plan: 'premium' },
@@ -120,7 +131,7 @@ const plans = [
     {plans.map((plan) => (
       <div class:list={['pricing-card', { 'is-highlight': plan.highlight }]}>
         {plan.highlight && <span class="pricing-badge">Más popular</span>}
-        <h3 class="pricing-name">{plan.name}</h3>
+        <h3 class="pricing-name-wrap"><span class:list={['pricing-name', `pricing-name--${plan.key}`]}>{plan.name}</span></h3>
         <p class="pricing-desc">{plan.description}</p>
         <p class="pricing-price">
           {plan.billing ? (

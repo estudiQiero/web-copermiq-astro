@@ -187,6 +187,10 @@
 //   el único hijo con márgenes `auto` arriba y abajo, el espacio libre
 //   restante de la columna se reparte a partes iguales entre ambos).
 //
+// Actualización 2026-11-30 — H2 "Tu app de facturación profesional. /
+// Básica, gratis de por vida, y escalable." (antes "Libre de costes y
+// escalable.") y párrafo de intro reescrito (ahora habla de saltar de LT a
+// Basic para facturar en real, y de enviar las facturas finales a clientes).
 // Actualización 2026-09-09 — a petición de Miq, dentro del rediseño de
 // "Funciones Basic/Pro/Premium" (ver también `PlanHighlight.astro`):
 // eyebrow "Funciones" -> "Funciones Basic" (deja claro desde el título que
@@ -205,73 +209,74 @@
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow">Funciones Basic</span>
-      <h2>Tu app de facturación profesional.<br />Libre de costes y escalable.</h2>
+      <h2>Tu app de facturación profesional.<br />Básica, gratis de por vida, y escalable.</h2>
       <p>
-        Entra a Copermiq de forma libre, sin cargos, de por vida. Trabaja con
-        el plan Basic con total libertad. Crea tu base de datos de clientes
-        y proveedores, personaliza todo con tu logotipo, genera presupuestos,
-        conviértelos en borradores, y factúra cuando quieras. Copermiq te
-        actualiza y muestra, en tiempo real, los números básicos de tu
-        fiscalidad para tenerlo todo siempre controlado, sin sustos. Exporta
-        tus datos del trimestre y entrégaselos cómodamente a tu gestor para
-        su verificación.
+        Trabaja con Copermiq de forma libre y sin cargos. Salta de LT a Basic
+        y empieza a facturar en real. Crea tu base de datos de clientes y
+        proveedores, personaliza todo con tu logotipo. Genera presupuestos,
+        conviértelos en borradores, y envía las facturas finales a tus
+        clientes. Copermiq te actualiza y muestra, en tiempo real, los
+        números básicos de tu fiscalidad para tenerlo todo siempre
+        controlado, sin sorpresas. Exporta los datos del trimestre y
+        entrégaselos cómodamente a tu gestor para su verificación.
       </p>
     </div>
 
     <div class="funciones-grid">
-      <!-- 1. Borradores y facturas emitidas -->
+      <!-- 1. Ventas: Clientes y Facturas (2026-12-06, Miq: nuevo título, texto e imagen con degradado) -->
       <div class="capsula">
         <div class="capsula-icono ic-borradores">
           <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M6 3h9l3 3v15H6z M15 3v3h3 M9 12h6 M9 16h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </div>
-        <h3 class="capsula-titulo">Borradores y facturas emitidas</h3>
-        <p class="capsula-texto">Toda factura nace desde Presupuesto o como Borrador. Al facturar se convierte en Emitida, obtiene su número correlativo definitivo y pasa a contar en el resumen del año — nada se pierde. 3 pasos simples y fáciles.</p>
+        <h3 class="capsula-titulo">Ventas: Clientes y Facturas</h3>
+        <p class="capsula-texto">Define tus clientes. Crea presupuestos y envíalos. Espera su aprobación y conviértelos en borrador. Trabaja, y emite la factura. Obtendrás su número correlativo definitivo e invariable. Todo se sumará al resumen de año de forma automática y transparente.</p>
         <div class="capsula-captura is-transparent">
-          <img src="/images/features/facturas.webp" width="1312" height="412" loading="lazy" alt="Listado de facturas emitidas en Copermiq, con número, fecha, cliente y total" />
+          <img class="zoomable" data-zoom tabindex="0" role="button" aria-label="Ampliar imagen" src="/images/features/ventas.webp" width="1312" height="1113" loading="lazy" alt="Sección Facturas emitidas de Copermiq: pestañas de clientes, presupuestos y borradores, resumen de facturado, IVA repercutido, cobrado y pendiente, y listado de facturas" />
         </div>
       </div>
 
-      <!-- 2. Facturas rectificativas -->
+      <!-- 2. Gestor de clientes escalable (2026-12-06, Miq: sustituye a "Cumpliendo las normas"/rectificativas; ya no se habla de rectificativas aquí) -->
       <div class="capsula">
         <div class="capsula-icono ic-rectificativas">
           <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M4 12a8 8 0 1 1 3 6.2 M4 12v5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M3.5 19c1.2-3.4 3.4-5 5.5-5s4.3 1.6 5.5 5 M15.5 5.3a3 3 0 0 1 0 5.4 M17 14.2c1.8.6 3.1 2.2 3.8 4.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </div>
-        <h3 class="capsula-titulo">Cumpliendo las normas</h3>
-        <p class="capsula-texto">Facturas rectificativas. Una factura emitida no se puede eliminar, como marca la ley. Crea una rectificativa con numeración propia (R-2026-001) y referencia automática a la original.</p>
+        <h3 class="capsula-titulo">Gestor de clientes escalable</h3>
+        <p class="capsula-texto">Crea el perfil de tus clientes, y escala tu Copermiq cuando aumente la necesidad de controlar los trabajos realizados. Logra una referencia visual rápida en el listado añadiendo el logo a cada uno de tus clientes.</p>
         <div class="capsula-captura is-transparent">
-          <img src="/images/features/rectificativas.webp" width="1312" height="375" loading="lazy" alt="Factura rectificativa R-2026-001 referenciando automáticamente a la factura original en Copermiq" />
+          <img class="zoomable" data-zoom tabindex="0" role="button" aria-label="Ampliar imagen" src="/images/features/cliente.webp" width="1312" height="1228" loading="lazy" alt="Perfil de cliente en Copermiq: logotipo, nombre comercial, tipo de cliente, NIF, email y dirección, con las pestañas de presupuestos, facturas y anotaciones" />
         </div>
       </div>
 
-      <!-- 3. Gastos con IVA e IRPF por línea -->
+      <!-- 3. Compras: Proveedores y Gastos (2026-12-06, Miq: nuevo título, texto e imagen con degradado) -->
       <div class="capsula">
         <div class="capsula-icono ic-gastos">
           <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M4 6h16v12H4z M4 10h16 M8 14h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </div>
-        <h3 class="capsula-titulo">Gastos con IVA e IRPF por línea</h3>
-        <p class="capsula-texto">Cada línea de gasto lleva su propio % de IVA, de IRPF, y su deducibilidad. Controla tu resultado neto real por mes, trimestre, o año.</p>
+        <h3 class="capsula-titulo">Compras: Proveedores y Gastos</h3>
+        <p class="capsula-texto">Controla tus gastos y gestiona los proveedores desde la misma sección. Asigna categoría automáticamente para agilizar la entrada del gasto. Arrastra su factura o ticket en la edición de gasto y visualízalo a tamaño grande. Ten bajo control todas tus compras.</p>
         <div class="capsula-captura is-transparent">
-          <img src="/images/features/gastos.webp" width="1312" height="742" loading="lazy" alt="Resumen de gastos con base, IVA soportado, total gastado y deducible, y tabla de gastos por línea en Copermiq" />
+          <img class="zoomable" data-zoom tabindex="0" role="button" aria-label="Ampliar imagen" src="/images/features/compras.webp" width="1312" height="1098" loading="lazy" alt="Sección Gastos de Copermiq: pestañas de proveedores, gastos y categorías, resumen de base, IVA soportado, total gastado y deducible, y listado de gastos" />
         </div>
       </div>
 
-      <!-- 4. Sabe cuánto ganas de verdad -->
+      <!-- 4. Resumen fiscal simple (2026-12-06, Miq: nuevo título e imagen que muestra el resto de modelos con su plan) -->
       <div class="capsula">
         <div class="capsula-icono ic-resumen">
           <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M4 19V10 M10 19V5 M16 19v-7 M4 19h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </div>
-        <h3 class="capsula-titulo">Resumen Fiscal</h3>
+        <h3 class="capsula-titulo">Resumen fiscal simple</h3>
         <p class="capsula-texto">Consulta, en cualquier momento, el estado de tus obligaciones fiscales. Con Basic tienes el resumen simple del IVA trimestral, listo para compartir con tu gestor. Imprímelo en PDF o mándalo por mail con un clic.</p>
         <div class="capsula-captura is-transparent">
-          <img src="/images/features/documentos-fiscales.webp" width="1232" height="334" loading="lazy" alt="Documentos fiscales en Copermiq: descarga de modelo 303 (IVA), modelo 130 (IRPF) y modelo 390 (resumen anual)" />
+          <img class="zoomable" data-zoom tabindex="0" role="button" aria-label="Ampliar imagen" src="/images/features/resumen-fiscal.webp" width="1312" height="900" loading="lazy" alt="Documentos fiscales en Copermiq: resumen simple incluido en Basic, y modelos 303 y 130 (Pro) y 390 y 347 (Premium)" />
         </div>
       </div>
 
@@ -285,27 +290,64 @@
         <h3 class="capsula-titulo">Controla tus copias de seguridad</h3>
         <p class="capsula-texto">Descarga tu negocio, tus clientes, facturas y gastos en un .json propio, y restáuralo cuando quieras: fusiona sin borrar nada que no esté en el archivo.</p>
         <div class="capsula-captura is-transparent">
-          <img src="/images/features/backup.webp" width="509" height="385" loading="lazy" alt="Panel de copia de seguridad en Copermiq, con opciones de copia JSON, por email y a Google Drive, y botones para descargar y restaurar" />
+          <img class="zoomable" data-zoom tabindex="0" role="button" aria-label="Ampliar imagen" src="/images/features/copia-seguridad.webp" width="1312" height="1222" loading="lazy" alt="Panel de copia de seguridad en Copermiq: copia Basic, copia por mail (Pro) y copia Google Drive (Premium), con botones para descargar y restaurar" />
         </div>
       </div>
 
-      <!-- 6. Cumple con Verifactu -->
+      <!-- 6. Facturas inalterables (2026-12-06, Miq: título y texto nuevos; sin logo de la AEAT; se aclara que Copermiq NO envía nada a Hacienda) -->
       <div class="capsula capsula-verifactu">
-        <div class="capsula-corner-wrap" aria-hidden="true">
-          <div class="capsula-corner-triangle"></div>
-          <span class="capsula-corner-label">En producción</span>
-        </div>
         <div class="capsula-icono ic-verifactu">
           <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M12 3l7 3v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6z M9 12.2l2 2 4-4.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </div>
-        <h3 class="capsula-titulo">Copermiq cumple con Verifactu</h3>
-        <p class="capsula-texto">Copermiq te conecta con la agencia tributaria, tal y como marca la norma a partir de 2027, e integra Verifactu, la facturación electrónica antifraude. Verifactu está incluido de serie para todos lo planes de usuario.</p>
-        <img class="capsula-aeat-logo" src="/images/features/aeat-logo.webp" width="129" height="68" loading="lazy" alt="Logotipo de la Agencia Tributaria" />
+        <h3 class="capsula-titulo">Facturas inalterables, con huella y QR tributario</h3>
+        <p class="capsula-texto">Toda factura que emites queda registrada de forma inalterable: no se puede editar ni borrar, solo rectificarla. Cada factura lleva una numeración correlativa y una huella encadenada con la anterior, así que cualquier cambio se detecta. Función incluida en todos los planes, a partir de Basic. Copermiq no envía nada a Hacienda. Está pensado para trabajar junto a tu gestoría, y que ella tramite tus documentos.</p>
       </div>
     </div>
 
     <p class="funciones-outro">Y si quieres más prestaciones, Copermiq te ofrece 2 planes de pago muy económicos y adaptados al bolsillo del trabajador autónomo. Mira si alguno te interesa.</p>
   </div>
 </section>
+
+<!-- 2026-12-06 (Miq): "que sea clicable y ampliable con fondo transparente
+     oscuro y la imagen en grande en primer plano". Cualquier <img data-zoom>
+     de la página se abre aquí. Se cierra con clic fuera, botón ×, o Esc. -->
+<div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Imagen ampliada">
+  <button type="button" class="lightbox-close" aria-label="Cerrar">×</button>
+  <img class="lightbox-img" alt="" />
+</div>
+
+<script>
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = lightbox?.querySelector('.lightbox-img');
+  let lastFocus = null;
+
+  function openLightbox(img) {
+    if (!lightbox || !lightboxImg) return;
+    lastFocus = img;
+    lightboxImg.src = img.currentSrc || img.src;
+    lightboxImg.alt = img.alt || '';
+    lightbox.hidden = false;
+    document.body.classList.add('lightbox-open');
+    lightbox.querySelector('.lightbox-close')?.focus();
+  }
+
+  function closeLightbox() {
+    if (!lightbox || lightbox.hidden) return;
+    lightbox.hidden = true;
+    document.body.classList.remove('lightbox-open');
+    lastFocus?.focus?.();
+  }
+
+  document.querySelectorAll('img[data-zoom]').forEach((img) => {
+    img.addEventListener('click', () => openLightbox(img));
+    img.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(img); }
+    });
+  });
+
+  // Clic en el fondo oscuro o en la imagen o en el botón cierra.
+  lightbox?.addEventListener('click', closeLightbox);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+</script>

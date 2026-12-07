@@ -34,7 +34,7 @@ const DASH = '—';
 // adelante — así que para los tres planes que sí aparecen en esta tabla,
 // el CHECK ya no es contradictorio, es la realidad.
 const verifactuRow = {
-  label: 'Cumplimiento Verifactu (facturación electrónica antifraude)',
+  label: 'Facturas inalterables con huella encadenada',
   free: CHECK, sub: CHECK, premium: CHECK,
 };
 
@@ -43,9 +43,12 @@ const groups = [
     title: 'Facturación y presupuestos',
     rows: [
       { label: 'Facturas y presupuestos ilimitados', free: CHECK, sub: CHECK, premium: CHECK },
-      { label: 'Facturas rectificativas conforme a normativa', free: CHECK, sub: CHECK, premium: CHECK },
+      { label: 'Facturas rectificativas con referencia a la original y motivo', free: CHECK, sub: CHECK, premium: CHECK },
       { label: 'Facturas periódicas / recurrentes', free: DASH, sub: CHECK, premium: CHECK },
       { label: 'PDF sin pie de marca "generado con Copermiq"', free: DASH, sub: CHECK, premium: CHECK },
+      // 2026-12-06 (Miq), filas nuevas: historial por cliente (Pro) y diseños de factura adicionales.
+      { label: 'Presupuestos y facturas en la ficha de cada cliente', free: DASH, sub: CHECK, premium: CHECK },
+      { label: 'Diseños de factura adicionales, con colores personalizables', free: DASH, sub: CHECK, premium: CHECK },
     ],
   },
   {
@@ -56,7 +59,9 @@ const groups = [
       { label: 'Categorías de gasto personalizables', free: DASH, sub: CHECK, premium: CHECK },
       { label: 'IVA por inversión del sujeto pasivo (proveedores extranjeros)', free: DASH, sub: CHECK, premium: CHECK },
       { label: 'Moneda extranjera en gastos', free: DASH, sub: CHECK, premium: CHECK },
-      { label: 'Escáner de gasto con IA (rellena el gasto con foto)', free: DASH, sub: DASH, premium: CHECK, badge: 'En proceso' },
+      // 2026-12-06 (Miq): el escáner ya funciona y es real (sin etiqueta «En proceso»). Escaneos limitados, con compra de créditos.
+      { label: 'Escáner de gastos con IA (rellena el gasto con foto o PDF; escaneos limitados, con créditos para más)', free: DASH, sub: DASH, premium: CHECK },
+      { label: 'Estadísticas de Compras', free: DASH, sub: DASH, premium: CHECK },
       { label: 'Gestor avanzado de clientes y proveedores (ERP)', free: DASH, sub: DASH, premium: CHECK },
     ],
   },
@@ -88,9 +93,14 @@ const groups = [
       { label: 'Modelo 303 (IVA)', free: DASH, sub: CHECK, premium: CHECK },
       { label: 'Modelo 130 (IRPF)', free: DASH, sub: CHECK, premium: CHECK },
       { label: 'Modelo 390 (resumen anual)', free: DASH, sub: DASH, premium: CHECK },
-      { label: 'Libros registro (facturas emitidas y recibidas)', free: DASH, sub: DASH, premium: CHECK },
+      { label: 'Modelo 347 (operaciones con terceros)', free: DASH, sub: DASH, premium: CHECK },
+      { label: 'Libros de registro (facturas emitidas y recibidas)', free: DASH, sub: DASH, premium: CHECK },
       { label: 'Avisos de fechas fiscales', free: DASH, sub: CHECK, premium: CHECK },
-      { label: 'Calendario fiscal (vista anual)', free: DASH, sub: DASH, premium: CHECK },
+      // 2026-12-06 (Miq): el calendario fiscal visual es PRO (antes solo Premium).
+      { label: 'Calendario fiscal visual (vista anual)', free: DASH, sub: CHECK, premium: CHECK },
+      { label: 'Almacén gestor de documentos fiscales', free: DASH, sub: DASH, premium: CHECK },
+      { label: 'Noticias fiscales de la Agencia Tributaria', free: DASH, sub: CHECK, premium: CHECK },
+      { label: 'Noticias avanzadas (Seguridad Social, BOE, etc.)', free: DASH, sub: DASH, premium: CHECK },
     ],
   },
   {
@@ -119,7 +129,9 @@ const groups = [
       { label: 'App instalable en el móvil (PWA), sin tiendas de apps', free: CHECK, sub: CHECK, premium: CHECK },
       { label: 'Bilingüe castellano / catalán', free: CHECK, sub: CHECK, premium: CHECK },
       { label: 'Modo claro / oscuro', free: CHECK, sub: CHECK, premium: CHECK },
+      { label: 'Temas de color', free: DASH, sub: CHECK, premium: CHECK },
       { label: 'Colores de marca personalizables', free: DASH, sub: DASH, premium: CHECK },
+      { label: 'Fondos temáticos', free: DASH, sub: DASH, premium: CHECK },
       { label: 'Soporte prioritario', free: DASH, sub: DASH, premium: CHECK },
     ],
   },
@@ -130,8 +142,7 @@ const groups = [
   <div class="wrap section-head">
     <h2>Compara los planes al detalle</h2>
     <p>
-      Todo lo marcado aquí existe ya en la app — con las excepciones
-      marcadas abajo, que llegan muy pronto.
+      Todo lo marcado aquí existe ya en la app.
     </p>
   </div>
 
