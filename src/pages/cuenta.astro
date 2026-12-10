@@ -999,7 +999,7 @@ import Footer from '../components/Footer.astro';
     updateBgToggle(currentPrefs);
     updateLangToggle(currentPrefs);
     applyContentMode(currentPrefs);
-    applyLanguage(currentPrefs.language);
+    applyLanguage(currentPrefs.language, { fromAccount: true });
   }
 
   // 2026-09-09, a petición de Miq: año en 2 cifras y sin segundos (antes

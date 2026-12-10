@@ -123,13 +123,32 @@
             <span data-i18n="Compras">Compras</span>
           </a>
         </li>
-        <li class="menu-marketing-item"><a href="/#funciones">Funciones</a></li>
-        <li class="menu-marketing-item"><a href="/#personalizacion">Personalización</a></li>
-        <li class="menu-marketing-item"><a href="/#como-funciona">Cómo funciona</a></li>
-        <li class="menu-marketing-item"><a href="/#vista-previa">Vista previa</a></li>
+        <!-- 2026-12-07 (Miq): menú de marketing reordenado: De un vistazo,
+             Planes (Basic / Pro / Premium, cada uno con la etiqueta de color
+             de su plan, los mismos colores que en Precios y en la app),
+             Seguridad, A tu manera, Por qué Copermiq y Precios. Funciones,
+             Personalización (ahora "A tu manera") y Cómo funciona dejaron de
+             estar sueltas en el menú; las secciones siguen en la página. -->
+        <li class="menu-marketing-item"><a href="/#vista-previa">De un vistazo</a></li>
+        <!-- «Planes» es un desplegable: al pulsarlo aparece, justo debajo, un
+             panel azul de esquinas redondeadas con los 3 planes en vertical
+             (cada uno con la etiqueta de color de su plan). Solo los enlaces
+             de dentro desplazan la página hasta su sección. -->
+        <li class="menu-marketing-item menu-plans">
+          <button type="button" class="menu-plans-toggle" aria-expanded="false" aria-controls="menu-plans-panel">
+            <span>Planes</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div id="menu-plans-panel" class="menu-plans-panel" hidden>
+            <a class="menu-plan menu-plan--basic" href="/#funciones">Basic</a>
+            <a class="menu-plan menu-plan--pro" href="/#funciones-pro">Pro</a>
+            <a class="menu-plan menu-plan--premium" href="/#funciones-premium">Premium</a>
+          </div>
+        </li>
         <li class="menu-marketing-item"><a href="/#seguridad">Seguridad</a></li>
-        <li class="menu-marketing-item"><a href="/#precios">Precios</a></li>
+        <li class="menu-marketing-item"><a href="/#personalizacion">A tu manera</a></li>
         <li class="menu-marketing-item"><a href="/#por-que-copermiq">Por qué Copermiq</a></li>
+        <li class="menu-marketing-item"><a href="/#precios">Precios</a></li>
       </ul>
     </div>
   </nav>
@@ -140,7 +159,27 @@
   const siteHeader = document.querySelector('.site-header');
   const siteMenu = document.querySelector('#site-menu');
 
+  const plansToggle = document.querySelector('.menu-plans-toggle');
+  const plansPanel = document.querySelector('#menu-plans-panel');
+  function setPlans(open) {
+    if (!plansToggle || !plansPanel) return;
+    plansToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    plansPanel.hidden = !open;
+  }
+  plansToggle?.addEventListener('click', () => {
+    setPlans(plansToggle.getAttribute('aria-expanded') !== 'true');
+  });
+  // Pulsar en cualquier otro punto del menú, o Escape, pliega el desplegable.
+  siteMenu?.addEventListener('click', (event) => {
+    if (!(event.target instanceof Node)) return;
+    if (!plansToggle?.contains(event.target) && !plansPanel?.contains(event.target)) setPlans(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') setPlans(false);
+  });
+
   function closeMenu() {
+    setPlans(false);
     siteHeader?.classList.remove('menu-open');
     menuToggle?.setAttribute('aria-expanded', 'false');
     menuToggle?.setAttribute('aria-label', 'Abrir menú');
@@ -164,17 +203,61 @@
     }
   });
 
-  // Al elegir un enlace del menú se cierra el desplegable.
+  // 2026-12-07 (Miq): el menú se queda abierto (la cabecera es sticky, así
+  // que sigue a la vista al desplazarse) hasta que se cierre con el botón de
+  // hamburguesa. Excepción: en móvil (<= 560px) el menú ocupa casi toda la
+  // pantalla y taparía la sección a la que acabas de saltar, así que ahí se
+  // sigue cerrando al elegir un enlace.
+  const isNarrow = () => window.matchMedia('(max-width: 560px)').matches;
+  // Salto a una sección desde el menú (2026-12-07, Miq): en vez de dejar al
+  // navegador pegar el inicio de la sección al borde de la cabecera/menú (y
+  // que cada sección quede a una distancia distinta según su relleno), se
+  // coloca el primer elemento de contenido (etiqueta o título) siempre a
+  // SECTION_GAP px por debajo de lo que haya fijo arriba (cabecera + menú
+  // abierto). Se reajusta al terminar el desplazamiento porque la cabecera
+  // encoge, el menú se pliega en móvil y las imágenes cargan después.
+  const SECTION_GAP = 72;
+  function alignSection(el, behavior = 'smooth') {
+    const first = el.querySelector('.eyebrow, h1, h2') || el;
+    const headerBottom = siteHeader ? siteHeader.getBoundingClientRect().bottom : 0;
+    const menuOpen = siteHeader?.classList.contains('menu-open') ?? false;
+    const menuBottom = menuOpen && siteMenu ? siteMenu.getBoundingClientRect().bottom : 0;
+    const barBottom = Math.max(headerBottom, menuBottom);
+    // Nunca dejar a la vista un trozo de la sección anterior: el inicio de la
+    // sección queda como mucho pegado a la cabecera/menú, que lo tapa.
+    const delta = Math.max(first.getBoundingClientRect().top - (barBottom + SECTION_GAP), el.getBoundingClientRect().top - barBottom);
+    if (Math.abs(delta) > 2) window.scrollBy({ top: delta, behavior });
+  }
+  // Cuando el desplazamiento suave se detiene, un último ajuste exacto (instantáneo).
+  function settleSection(el) {
+    let last = -1, still = 0;
+    const timer = setInterval(() => {
+      if (window.scrollY === last) {
+        if (++still >= 2) { clearInterval(timer); alignSection(el, 'instant'); }
+      } else { still = 0; last = window.scrollY; }
+    }, 90);
+    setTimeout(() => clearInterval(timer), 4000);
+  }
   siteMenu?.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', closeMenu);
+    link.addEventListener('click', (event) => {
+      setPlans(false);
+      const href = link.getAttribute('href') || '';
+      const target = window.location.pathname === '/' && href.startsWith('/#') ? document.getElementById(href.slice(2)) : null;
+      if (target) {
+        event.preventDefault();
+        history.pushState(null, '', href);
+        alignSection(target);
+        settleSection(target);
+      }
+      if (isNarrow()) closeMenu();
+    });
   });
 
-  // Sin fondo oscurecido esta vez — pero un clic fuera del desplegable
-  // (en el resto de la página) lo sigue cerrando, como es habitual en un
-  // menú de este tipo.
+  // Sin fondo oscurecido. Un clic fuera del desplegable solo lo cierra en
+  // móvil; en escritorio se cierra únicamente con el botón de hamburguesa.
   document.addEventListener('click', (event) => {
     const isOpen = siteHeader?.classList.contains('menu-open') ?? false;
-    if (isOpen && siteMenu && !siteMenu.contains(event.target)) {
+    if (isOpen && isNarrow() && siteMenu && !siteMenu.contains(event.target)) {
       closeMenu();
     }
   });

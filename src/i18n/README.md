@@ -51,3 +51,26 @@ añadiendo el idioma correspondiente dentro del término ya existente, o
 un término nuevo si no estaba. Última sincronización: 2026-08-29, desde
 el addenda `addenda-app-a-web-glosario-catalan-2026-08-29` que pasó Miq
 (diccionario completo de la app en ese momento, 343 líneas).
+
+## Traducción completa de la web al català (2026-12-07)
+
+Al elegir **Català** (desplegable de "A tu manera", o Preferencias en
+/cuenta) toda la web se traduce al català; al elegir **Castellano** vuelve
+a su lengua original. Sin tocar el markup de los componentes:
+
+- **`dom.js`** — traductor en el navegador: recorre el DOM, sustituye cada
+  texto (o frase con marcado en línea, p. ej. `<strong>`/`<a>`) por su
+  traducción de `ca.json`, traduce también `placeholder`/`aria-label`/
+  `title`/`alt`, `<title>` y meta description, vigila con un
+  `MutationObserver` lo que los scripts inserten después, y restaura el
+  castellano al volver. `ca.json` se carga bajo demanda (chunk aparte).
+  El idioma se recuerda en `localStorage` (`copermiq-lang`) y, con sesión,
+  en `app_config` (misma preferencia que la app).
+- **`ca.json`** — `{ "texto exacto en español (o innerHTML normalizado)":
+  "traducció" }`. Un texto sin entrada se queda en castellano.
+- Para **añadir/cambiar copy**: añade la clave en español *tal cual está en
+  la página* (espacios colapsados; si lleva `<strong>`/`<a>`, con ese
+  marcado) y su traducción. Si cambias un texto en un componente, hay que
+  actualizar su clave en `ca.json`. Lo que no se debe traducir:
+  `translate="no"` o `data-no-i18n`.
+- Los `data-i18n` (glosario compartido con la app) siguen funcionando.

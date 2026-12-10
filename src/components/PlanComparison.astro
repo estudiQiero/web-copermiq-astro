@@ -56,13 +56,16 @@ const groups = [
     rows: [
       { label: 'Registro de gastos con IVA e IRPF', free: CHECK, sub: CHECK, premium: CHECK },
       { label: 'Proveedores', free: CHECK, sub: CHECK, premium: CHECK },
+      // 2026-12-09 (Miq, cambio en la app): la ficha de proveedor con sus gastos vinculados pasa a ser Pro (gestor de proveedores), igual que la de cliente con sus presupuestos y facturas. Premium se queda con las anotaciones y las estadísticas.
+      { label: 'Gastos en la ficha de cada proveedor', free: DASH, sub: CHECK, premium: CHECK },
       { label: 'Categorías de gasto personalizables', free: DASH, sub: CHECK, premium: CHECK },
       { label: 'IVA por inversión del sujeto pasivo (proveedores extranjeros)', free: DASH, sub: CHECK, premium: CHECK },
       { label: 'Moneda extranjera en gastos', free: DASH, sub: CHECK, premium: CHECK },
       // 2026-12-06 (Miq): el escáner ya funciona y es real (sin etiqueta «En proceso»). Escaneos limitados, con compra de créditos.
       { label: 'Escáner de gastos con IA (rellena el gasto con foto o PDF; escaneos limitados, con créditos para más)', free: DASH, sub: DASH, premium: CHECK },
       { label: 'Estadísticas de Compras', free: DASH, sub: DASH, premium: CHECK },
-      { label: 'Gestor avanzado de clientes y proveedores (ERP)', free: DASH, sub: DASH, premium: CHECK },
+      // 2026-12-09 (Miq): antes «Gestor avanzado de clientes y proveedores (ERP)». El gestor ya es Pro; en Premium quedan las anotaciones (de clientes y de proveedores).
+      { label: 'Anotaciones en clientes y proveedores', free: DASH, sub: DASH, premium: CHECK },
     ],
   },
   {
@@ -89,18 +92,19 @@ const groups = [
     // implemente este reparto real, esto ya queda alineado.
     title: 'Gestoría',
     rows: [
+      // 2026-12-09 (Miq): ordenadas por plan: primero las de Basic, luego las de Pro (sin rayas intercaladas en su columna) y al final las exclusivas de Premium.
       { label: 'Resumen simple IVA trimestral', free: CHECK, sub: CHECK, premium: CHECK },
       { label: 'Modelo 303 (IVA)', free: DASH, sub: CHECK, premium: CHECK },
       { label: 'Modelo 130 (IRPF)', free: DASH, sub: CHECK, premium: CHECK },
-      { label: 'Modelo 390 (resumen anual)', free: DASH, sub: DASH, premium: CHECK },
-      { label: 'Modelo 347 (operaciones con terceros)', free: DASH, sub: DASH, premium: CHECK },
-      { label: 'Libros de registro (facturas emitidas y recibidas)', free: DASH, sub: DASH, premium: CHECK },
       { label: 'Avisos de fechas fiscales', free: DASH, sub: CHECK, premium: CHECK },
       // 2026-12-06 (Miq): el calendario fiscal visual es PRO (antes solo Premium).
       { label: 'Calendario fiscal visual (vista anual)', free: DASH, sub: CHECK, premium: CHECK },
-      { label: 'Almacén gestor de documentos fiscales', free: DASH, sub: DASH, premium: CHECK },
       { label: 'Noticias fiscales de la Agencia Tributaria', free: DASH, sub: CHECK, premium: CHECK },
       { label: 'Noticias avanzadas (Seguridad Social, BOE, etc.)', free: DASH, sub: DASH, premium: CHECK },
+      { label: 'Modelo 390 (resumen anual)', free: DASH, sub: DASH, premium: CHECK },
+      { label: 'Modelo 347 (operaciones con terceros)', free: DASH, sub: DASH, premium: CHECK },
+      { label: 'Libros de registro (facturas emitidas y recibidas)', free: DASH, sub: DASH, premium: CHECK },
+      { label: 'Almacén gestor de documentos fiscales', free: DASH, sub: DASH, premium: CHECK },
     ],
   },
   {

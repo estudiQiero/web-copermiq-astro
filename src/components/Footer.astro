@@ -21,6 +21,16 @@ const year = 2026;
           </svg>
           Preguntas frecuentes
         </a>
+        <!-- 2026-12-09 (Miq): enlace a las guías (/guias en castellano,
+             /ca/guies en català: el script de abajo ajusta el destino). -->
+        <a href="/guias" data-guides-link>
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M9 8h6M9 11.5h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          Guías
+        </a>
         <a href="/privacidad">
           <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <path d="M12 3l7 3v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -33,3 +43,15 @@ const year = 2026;
     <p class="footer-copy">© {year} Copermiq. Todos los derechos reservados.</p>
   </div>
 </footer>
+
+<script>
+  // El enlace a las guías apunta a la versión del idioma activo.
+  function syncGuidesLink() {
+    const ca = document.documentElement.lang === 'ca';
+    document.querySelectorAll('a[data-guides-link]').forEach((a) => {
+      a.setAttribute('href', ca ? '/ca/guies' : '/guias');
+    });
+  }
+  syncGuidesLink();
+  document.addEventListener('copermiq:languagechange', syncGuidesLink);
+</script>

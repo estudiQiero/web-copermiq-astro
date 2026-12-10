@@ -33,28 +33,135 @@
 // proporciones nuevas (si no, las imágenes se verían deformadas). Más
 // detalles de la receta de las capturas: `claude/capturas-web.md` en el
 // proyecto de Claude.
+//
+// 2026-12-07 (Miq) — la sección pasa a ser un CARRUSEL de capturas (flechas
+// izquierda/derecha, puntos y deslizar con el dedo). Todas las capturas
+// tienen EXACTAMENTE el mismo tamaño que la de Inicio (1984×2800 escritorio,
+// 996×3076 móvil), así que el hueco no cambia al pasar de una a otra.
+// Pantallas: Inicio, Noticias (2.ª diapositiva, añadida el 07/12 a petición de Miq), Ventas (resumen con gráficas), Compras (gastos),
+// Estadísticas de compras, Documentos fiscales (Modelo 303 desplegado),
+// Calendario fiscal con el almacén de documentos, y Preferencias → Interfaz
+// con el idioma desplegado. Las cifras de todas salen del mismo conjunto de
+// datos ficticios, por eso Inicio también se regeneró (ver
+// `claude/capturas-web.md`). Nombres: `<clave>-preview.webp` (escritorio) y
+// `<clave>-preview-mobile.webp` (móvil).
+//
+// 2026-12-07 (Miq) — título/texto de la sección nuevos y diapositivas en el
+// orden del menú principal de la app: Negocio (Inicio, Noticias), Compras
+// (Compras, Editar gasto, Estadísticas), Ventas (Resumen, Clientes, Editar
+// factura), Gestoría (Documentos fiscales, Calendario fiscal) y Preferencias
+// (Interfaz). Añadidas el 07/12: `clientes`, `editar-factura` y `editar-gasto`
+// (el editor de gasto con la factura del proveedor a la izquierda).
 const DESKTOP_IMG = { width: 1984, height: 2800 };
 const MOBILE_IMG = { width: 996, height: 3076 };
+const slides = [
+  { key: 'inicio', label: 'Inicio', alt: 'Pantalla de Inicio de Copermiq: próximo plazo fiscal, pendientes de facturar y resumen del año (facturado, IVA, IRPF, gastos y resultado neto)' },
+  { key: 'noticias', label: 'Noticias', alt: 'Noticias en Copermiq: canales de la Agencia Tributaria, Seguridad Social y Copermiq, con noticias guardadas con icono y notas propias' },
+  { key: 'compras', label: 'Compras', alt: 'Listado de gastos en Copermiq con proveedor, categoría, descripción e importe, y los totales de base, IVA soportado y deducible' },
+  { key: 'editar-gasto', label: 'Editar gasto', alt: 'Edición de un gasto en Copermiq: la imagen de la factura del proveedor a la izquierda y, a la derecha, fecha, proveedor, categoría, base imponible, IVA, porcentaje deducible y totales' },
+  { key: 'estadisticas', label: 'Estadísticas de compras', alt: 'Estadísticas de compras en Copermiq: gráfica de gastos por meses y por categoría, con detalle en tabla' },
+  { key: 'ventas', label: 'Ventas', alt: 'Ventas en Copermiq: ingresos por origen del cliente, gráfica de ingresos por periodo comparada con el año anterior e ingresos por cliente' },
+  { key: 'clientes', label: 'Clientes', alt: 'Listado de clientes de Copermiq con logotipo, nombre, NIF, correo, notas y el botón Facturar en cada cliente' },
+  { key: 'editar-factura', label: 'Editar factura', alt: 'Edición de una factura en borrador en Copermiq: datos generales, líneas con cantidad, precio, IVA e IRPF, notas y resumen con el total' },
+  { key: 'fiscales', label: 'Documentos fiscales', alt: 'Documentos fiscales en Copermiq: Modelo 303 desplegado con las casillas de IVA devengado, IVA deducible y resultado de la liquidación' },
+  { key: 'calendario', label: 'Calendario fiscal', alt: 'Calendario fiscal de Copermiq con los plazos del año y el almacén de documentos fiscales guardados por trimestre' },
+  { key: 'interfaz', label: 'Interfaz', alt: 'Preferencias de interfaz de Copermiq con el selector de idioma desplegado y Castellano seleccionado' },
+];
 ---
 
 <section id="vista-previa" class="preview">
   <div class="wrap">
     <div class="section-head">
-      <span class="eyebrow">Inicio, de un vistazo</span>
-      <h2>Tu negocio, resumido en una sola pantalla</h2>
-      <p>Así de directo es Copermiq: el trabajo pendiente, que realmente importa, las próximas facturas y vencimientos que requieren tu atención, arriba. Lo primero es lo primero. Después, relájate viendo, de un vistazo, cómo va tu negocio.</p>
+      <span class="eyebrow">La app, de un vistazo</span>
+      <h2>Compras y ventas, todo súper fácil. Para ponerte a trabajar ya.</h2>
+      <p>Así de sencillo es gestionar tu negocio en Copermiq. Una pantalla de inicio, con los datos más importantes y próximos. Las noticias que necesitas saber, de las fuentes más directas, para estar al día. Tus compras, tus ventas, tus clientes y proveedores. Todo en pocas pantallas.</p>
     </div>
-    <picture class="preview-picture">
-      <source media="(max-width: 560px)" srcset="/images/inicio-preview-mobile.webp" width={MOBILE_IMG.width} height={MOBILE_IMG.height} />
-      <img
-        src="/images/inicio-preview.webp"
-        alt="Pantalla de Inicio de Copermiq: pendientes de facturar y resumen del año (facturado, IVA, IRPF, gastos y resultado neto)"
-        width={DESKTOP_IMG.width}
-        height={DESKTOP_IMG.height}
-        loading="lazy"
-        class="preview-screenshot"
-      />
-    </picture>
-    <p class="preview-caption">Captura real de la app — cuenta de ejemplo, datos ficticios.</p>
+
+    <div class="pc" data-pc role="region" aria-roledescription="carrusel" aria-label="Capturas de la app">
+      <div class="pc-stage">
+        <button type="button" class="pc-arrow pc-prev" data-pc-prev aria-label="Pantalla anterior">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <div class="pc-slides" data-pc-slides>
+          {slides.map((s, i) => (
+            <figure class:list={['pc-slide', { 'is-active': i === 0 }]} data-pc-slide aria-hidden={i === 0 ? 'false' : 'true'} aria-roledescription="diapositiva" aria-label={`${i + 1} de ${slides.length}: ${s.label}`}>
+              <picture class="preview-picture">
+                <source media="(max-width: 560px)" srcset={`/images/${s.key}-preview-mobile.webp`} width={MOBILE_IMG.width} height={MOBILE_IMG.height} />
+                <img
+                  src={`/images/${s.key}-preview.webp`}
+                  alt={s.alt}
+                  width={DESKTOP_IMG.width}
+                  height={DESKTOP_IMG.height}
+                  loading={i === 0 ? 'eager' : 'lazy'}
+                  decoding="async"
+                  class="preview-screenshot"
+                  draggable="false"
+                />
+              </picture>
+            </figure>
+          ))}
+        </div>
+        <button type="button" class="pc-arrow pc-next" data-pc-next aria-label="Pantalla siguiente">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+
+      <p class="pc-label" data-pc-label aria-live="polite">{slides[0].label}</p>
+      <div class="pc-dots" role="group" aria-label="Elegir pantalla">
+        {slides.map((s, i) => (
+          <button type="button" class:list={['pc-dot', { 'is-active': i === 0 }]} data-pc-dot={i} aria-label={`Ver ${s.label}`} aria-current={i === 0 ? 'true' : 'false'}></button>
+        ))}
+      </div>
+    </div>
+
+    <p class="preview-caption">Capturas reales de la app — cuenta de ejemplo, datos ficticios.</p>
   </div>
 </section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-pc]');
+  if (root) {
+    const slides = Array.from(root.querySelectorAll<HTMLElement>('[data-pc-slide]'));
+    const dots = Array.from(root.querySelectorAll<HTMLElement>('[data-pc-dot]'));
+    const label = root.querySelector<HTMLElement>('[data-pc-label]');
+    const names = slides.map((s) => (s.getAttribute('aria-label') || '').split(': ')[1] || '');
+    let index = 0;
+
+    const show = (n: number) => {
+      index = (n + slides.length) % slides.length;
+      slides.forEach((s, i) => {
+        const on = i === index;
+        s.classList.toggle('is-active', on);
+        s.setAttribute('aria-hidden', on ? 'false' : 'true');
+      });
+      dots.forEach((d, i) => {
+        const on = i === index;
+        d.classList.toggle('is-active', on);
+        d.setAttribute('aria-current', on ? 'true' : 'false');
+      });
+      if (label) label.textContent = names[index];
+    };
+
+    root.querySelector('[data-pc-prev]')?.addEventListener('click', () => show(index - 1));
+    root.querySelector('[data-pc-next]')?.addEventListener('click', () => show(index + 1));
+    dots.forEach((d, i) => d.addEventListener('click', () => show(i)));
+
+    // Teclado: flechas izquierda/derecha con el foco dentro del carrusel.
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); show(index - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); show(index + 1); }
+    });
+
+    // Deslizar con el dedo (móvil/tablet): solo si el gesto es sobre todo horizontal.
+    const stage = root.querySelector<HTMLElement>('.pc-slides');
+    let x0 = 0, y0 = 0, tracking = false;
+    stage?.addEventListener('touchstart', (e) => {
+      const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; tracking = true;
+    }, { passive: true });
+    stage?.addEventListener('touchend', (e) => {
+      if (!tracking) return; tracking = false;
+      const t = e.changedTouches[0]; const dx = t.clientX - x0; const dy = t.clientY - y0;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) show(index + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+  }
+</script>

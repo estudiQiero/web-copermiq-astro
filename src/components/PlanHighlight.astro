@@ -107,6 +107,8 @@ const content = {
     // AEAT» pasa a «Gestor de noticias fiscales de la Agencia Tributaria» (era la misma idea).
     ademas: [
       { text: 'Categorías de gasto personalizables' },
+      // 2026-12-09 (Miq, cambio en la app): gestor de clientes y de proveedores con documentos vinculados, ahora Pro.
+      { text: 'Gestor de clientes y proveedores, con presupuestos, facturas y gastos vinculados' },
       { text: 'Aviso de fechas fiscales' },
       { text: 'Copias de seguridad periódicas por mail' },
       { text: 'Gestor de noticias fiscales de la Agencia Tributaria' },
@@ -126,8 +128,9 @@ const content = {
       },
       {
         icono: ICONS.people,
-        titulo: 'ERP de clientes y proveedores',
-        texto: 'Realiza búsquedas, ordena por facturación o trabajos realizados, gestiona sus datos, ingresos o gastos, y asigna anotaciones avanzadas con múltiples opciones de control.',
+        // 2026-12-09 (Miq): el gestor (con documentos vinculados) pasó a Pro; en Premium quedan las anotaciones.
+        titulo: 'Anotaciones en clientes y proveedores',
+        texto: 'Añade anotaciones avanzadas, con múltiples opciones de control, a la ficha de cada cliente y de cada proveedor.',
       },
       // 2026-12-06 (Miq): la 3.ª pasa a ser el escáner de gastos con IA (terminado: sin etiqueta
       // «En proceso»; escaneos limitados con compra de créditos) y la 4.ª el almacén de documentos fiscales. Las copias en
@@ -144,13 +147,14 @@ const content = {
         texto: 'Guarda en un solo sitio los PDF que te pasa tu gestor y encuéntralos al instante, ordenados por trimestre y año. Busca, etiqueta, edita, visualiza, carga, descarga y elimina tus modelos fiscales muy fácilmente.',
       },
     ],
+    // 2026-12-09 (Miq): nuevo orden — colores de marca y fondos temáticos pasan a ser los dos últimos.
     ademas: [
-      { text: 'Colores de marca personalizables' },
-      { text: 'Fondos temáticos' },
-      { text: 'Copias de seguridad en la nube de Google Drive' },
       { text: 'Noticias Avanzadas: Seguridad Social, BOE, etc.' },
       { text: 'Estadísticas de Compras' },
+      { text: 'Copias de seguridad en la nube de Google Drive' },
       { text: 'Diseño de facturas adicionales gratis' },
+      { text: 'Colores de marca personalizables' },
+      { text: 'Fondos temáticos' },
     ],
   },
 }[plan];

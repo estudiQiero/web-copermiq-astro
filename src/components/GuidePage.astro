@@ -1,0 +1,204 @@
+---
+// Página de una guía (o el índice de guías) — 2026-12-09, a petición de Miq.
+// Una sola plantilla para castellano (/guias/…) y català (/ca/guies/…): el
+// contenido sale de src/data/guides/{es,ca}.js. Las páginas se escriben en
+// cada idioma (no pasan por el traductor del navegador), así que Google ve
+// el català real. Cabecera y pie sí se traducen en el navegador (ver
+// initSiteLanguage con `fixed`).
+import Layout from '../layouts/Layout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import { BASE, UI, UPDATED_ISO, getGuides, guideUrl } from '../data/guides/index.js';
+
+interface Props {
+  lang: 'es' | 'ca';
+  guide?: any; // sin `guide` = índice de guías
+}
+
+const { lang, guide } = Astro.props;
+const other = lang === 'es' ? 'ca' : 'es';
+const ui = UI[lang];
+const guides = getGuides(lang);
+const otherGuides = getGuides(other);
+const isHub = !guide;
+
+const hubUrl = BASE[lang];
+const hubOtherUrl = BASE[other];
+const alt = isHub ? null : otherGuides.find((g) => g.key === guide.key);
+const selfPath = isHub ? hubUrl : guideUrl(lang, guide);
+const altPath = isHub ? hubOtherUrl : guideUrl(other, alt);
+
+const title = isHub ? `${ui.hubTitle} — Copermiq` : `${guide.title} — Copermiq`;
+const description = isHub ? ui.hubDescription : guide.description;
+// Las URLs canónicas de Astro llevan barra final: hreflang y JSON-LD igual.
+const slash = (path: string) => (path.endsWith('/') ? path : path + '/');
+const alternates = [
+  { hreflang: lang, href: slash(selfPath) },
+  { hreflang: other, href: slash(altPath) },
+  { hreflang: 'x-default', href: slash(lang === 'es' ? selfPath : altPath) },
+];
+
+const siteUrl = (path: string) => new URL(slash(path), Astro.site).toString();
+const crumbs = [
+  { name: ui.home, path: '/' },
+  { name: ui.hubName, path: hubUrl },
+  ...(isHub ? [] : [{ name: guide.short, path: selfPath }]),
+];
+const jsonLd: object[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: siteUrl(c.path) })),
+  },
+];
+if (!isHub) {
+  jsonLd.push({
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: guide.title,
+    description: guide.description,
+    inLanguage: ui.locale,
+    dateModified: UPDATED_ISO,
+    mainEntityOfPage: siteUrl(selfPath),
+    author: { '@type': 'Organization', name: 'Copermiq', url: siteUrl('/') },
+    publisher: { '@type': 'Organization', name: 'Copermiq', url: siteUrl('/') },
+  });
+}
+
+const toc = isHub ? [] : guide.blocks.filter((b: any) => b.type === 'h2');
+const related = isHub ? [] : guides.filter((g: any) => g.key !== guide.key);
+const APP_URL = 'https://app.copermiq.com';
+---
+
+<Layout
+  title={title}
+  description={description}
+  lang={lang}
+  fixedLang
+  alternates={alternates}
+  ogType={isHub ? 'website' : 'article'}
+  jsonLd={jsonLd}
+>
+  <Header />
+
+  <section class="help-hero guide-hero">
+    <div class="wrap">
+      <span class="eyebrow eyebrow-dark">{ui.eyebrow}</span>
+      <h1>{isHub ? ui.hubTitle : guide.title}</h1>
+      <p class="help-lede">{isHub ? ui.hubLede : guide.lede}</p>
+    </div>
+  </section>
+
+  <main class="guide-page" data-no-i18n>
+    <div class="wrap">
+      <div class="guide-topbar">
+        <nav class="guide-breadcrumb" aria-label={ui.breadcrumb}>
+          {crumbs.map((c, i) => (
+            <>
+              {i > 0 && <span aria-hidden="true">›</span>}
+              {i < crumbs.length - 1 ? <a href={c.path}>{c.name}</a> : <span aria-current="page">{c.name}</span>}
+            </>
+          ))}
+        </nav>
+        <a class="guide-lang" href={altPath} hreflang={other} lang={other} title={ui.otherLangName}>{ui.otherLangLabel}</a>
+      </div>
+
+      {isHub ? (
+        <div class="guide-cards">
+          {guides.map((g: any) => (
+            <a class="guide-card" href={guideUrl(lang, g)}>
+              <h2>{g.title}</h2>
+              <p>{g.description}</p>
+              <span class="guide-card-more">{ui.read} →</span>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <article class="guide-article">
+          <p class="guide-updated">{ui.updatedLabel} {ui.updatedValue}</p>
+
+          {toc.length > 1 && (
+            <nav class="guide-toc" aria-label={ui.toc}>
+              <strong>{ui.toc}</strong>
+              <ol>
+                {toc.map((t: any) => <li><a href={`#${t.id}`}>{t.text}</a></li>)}
+              </ol>
+            </nav>
+          )}
+
+          {guide.blocks.map((b: any) => {
+            if (b.type === 'h2') return <h2 id={b.id}>{b.text}</h2>;
+            if (b.type === 'p') return <p set:html={b.html} />;
+            if (b.type === 'ul') return <ul>{b.items.map((i: string) => <li set:html={i} />)}</ul>;
+            if (b.type === 'ol') return <ol>{b.items.map((i: string) => <li set:html={i} />)}</ol>;
+            if (b.type === 'note') return <p class="guide-note" set:html={b.html} />;
+            if (b.type === 'table') {
+              return (
+                <div class="guide-table-wrap">
+                  <table class="guide-table">
+                    <thead><tr>{b.head.map((h: string) => <th scope="col">{h}</th>)}</tr></thead>
+                    <tbody>{b.rows.map((r: string[]) => <tr>{r.map((c, ci) => ci === 0 ? <th scope="row" set:html={c} /> : <td set:html={c} />)}</tr>)}</tbody>
+                  </table>
+                </div>
+              );
+            }
+            if (b.type === 'figure') {
+              // Capturas reales de la app (public/images/<nombre>-preview.webp y
+              // -preview-mobile.webp): mismos archivos que la sección «De un vistazo».
+              return (
+                <figure class="guide-figure">
+                  <picture>
+                    <source media="(max-width: 700px)" srcset={`/images/${b.name}-preview-mobile.webp`} width="996" height="3076" />
+                    <img src={`/images/${b.name}-preview.webp`} width="1984" height="2800" alt={b.alt} loading="lazy" decoding="async" />
+                  </picture>
+                  <figcaption>{b.caption}</figcaption>
+                </figure>
+              );
+            }
+            if (b.type === 'example') {
+              return (
+                <div class="guide-example">
+                  <div class="guide-example-title">{b.title}</div>
+                  <dl>
+                    {b.rows.map((r: string[]) => <><dt>{r[0]}</dt><dd>{r[1]}</dd></>)}
+                  </dl>
+                </div>
+              );
+            }
+            return null;
+          })}
+
+          <aside class="guide-cta">
+            <h2>{guide.cta.title}</h2>
+            <p>{guide.cta.text}</p>
+            <a class="btn btn-on-navy" href={APP_URL} target="_blank" rel="noopener">{ui.ctaButton}</a>
+          </aside>
+
+          <section class="guide-sources" aria-labelledby="guide-sources-title">
+            <h2 id="guide-sources-title">{ui.sources}</h2>
+            <ul>
+              {guide.sources.map((s: any) => <li><a href={s.url} target="_blank" rel="noopener">{s.label}</a></li>)}
+            </ul>
+          </section>
+
+          <p class="guide-disclaimer">{ui.disclaimer}</p>
+
+          <section class="guide-related">
+            <h2>{ui.related}</h2>
+            <div class="guide-cards guide-cards--compact">
+              {related.map((g: any) => (
+                <a class="guide-card" href={guideUrl(lang, g)}>
+                  <h3>{g.short}</h3>
+                  <span class="guide-card-more">{ui.read} →</span>
+                </a>
+              ))}
+            </div>
+            <p class="guide-all"><a href={hubUrl}>{ui.allGuides}</a></p>
+          </section>
+        </article>
+      )}
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

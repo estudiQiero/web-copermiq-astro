@@ -1,0 +1,84 @@
+# Publica la web en SiteGround cada vez que se hace push a main — 2026-12-10.
+# Compila con Astro y sube dist/ por rsync sobre SSH. No usa créditos de Netlify.
+#
+# Está APAGADO hasta que se crea la variable de repositorio SG_DEPLOY_ENABLED
+# con el valor true (Settings → Secrets and variables → Actions → Variables).
+# Pasos y secretos: ver claude/migracion-web-siteground.md en el proyecto.
+#
+# Secretos necesarios (Settings → Secrets and variables → Actions → Secrets):
+#   SG_HOST, SG_PORT, SG_USER, SG_SSH_KEY, SG_PATH  → acceso a SiteGround
+#   PUBLIC_SUPABASE_URL, PUBLIC_SUPABASE_ANON_KEY,
+#   PUBLIC_GA_MEASUREMENT_ID, PUBLIC_TURNSTILE_SITE_KEY → los mismos valores
+#   que el .env local (Astro los incrusta al compilar; ver .env.example).
+
+name: Publicar en SiteGround
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Simulación: muestra lo que se subiría y borraría, sin tocar nada"
+        type: boolean
+        default: true
+
+concurrency:
+  group: deploy-siteground
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: ${{ vars.SG_DEPLOY_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Compilar
+        env:
+          PUBLIC_SUPABASE_URL: ${{ secrets.PUBLIC_SUPABASE_URL }}
+          PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.PUBLIC_SUPABASE_ANON_KEY }}
+          PUBLIC_GA_MEASUREMENT_ID: ${{ secrets.PUBLIC_GA_MEASUREMENT_ID }}
+          PUBLIC_TURNSTILE_SITE_KEY: ${{ secrets.PUBLIC_TURNSTILE_SITE_KEY }}
+        run: npm run build
+
+      - name: Comprobar que dist/ tiene la web
+        run: |
+          test -f dist/index.html
+          test -f dist/.htaccess
+          test -f dist/guias/index.html
+
+      - name: Preparar SSH
+        env:
+          SG_HOST: ${{ secrets.SG_HOST }}
+          SG_PORT: ${{ secrets.SG_PORT }}
+          SG_SSH_KEY: ${{ secrets.SG_SSH_KEY }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SG_SSH_KEY" > ~/.ssh/sg_key
+          chmod 600 ~/.ssh/sg_key
+          ssh-keyscan -p "$SG_PORT" "$SG_HOST" >> ~/.ssh/known_hosts
+
+      - name: Subir a SiteGround (rsync)
+        env:
+          SG_HOST: ${{ secrets.SG_HOST }}
+          SG_PORT: ${{ secrets.SG_PORT }}
+          SG_USER: ${{ secrets.SG_USER }}
+          SG_PATH: ${{ secrets.SG_PATH }}
+          DRY: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.dry_run == 'true' && '--dry-run' || '' }}
+        run: |
+          # --delete borra en el servidor lo que ya no está en dist/ (páginas
+          # eliminadas); se protegen las carpetas que gestiona SiteGround.
+          rsync -rltz --delete $DRY \
+            --exclude='.well-known' --exclude='cgi-bin' \
+            --chmod=D755,F644 \
+            -e "ssh -p $SG_PORT -i ~/.ssh/sg_key" \
+            dist/ "$SG_USER@$SG_HOST:$SG_PATH/"

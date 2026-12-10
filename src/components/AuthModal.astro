@@ -517,7 +517,7 @@ const hasTurnstileKey = Boolean(turnstileSiteKey);
       const prefs = await getPreferences();
       applyAccent(prefs);
       applyContentMode(prefs);
-      applyLanguage(prefs?.language);
+      applyLanguage(prefs?.language, { fromAccount: true });
     } catch (err) {
       console.warn('[Copermiq] No se pudieron aplicar las preferencias de color/fondo/idioma:', err.message);
     }

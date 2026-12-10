@@ -19,6 +19,9 @@
 // ==================================================================
 
 import glossary from './shared-glossary.json';
+import { setSiteLanguage, getStoredLanguage, initSiteLanguage, hasUserChosen } from './dom.js';
+
+export { setSiteLanguage, getStoredLanguage, initSiteLanguage, hasUserChosen };
 
 export const DEFAULT_LOCALE = 'es';
 export const LOCALES = ['es', 'ca'];
@@ -48,10 +51,19 @@ export function isBrandTerm(term) {
 // llamarla en cada página aunque la mayoría del copy (marketing) todavía
 // no esté traducido — simplemente no hay ningún `data-i18n` que tocar
 // ahí y no pasa nada.
-export function applyLanguage(locale) {
+export function applyLanguage(locale, { fromAccount = false } = {}) {
   if (typeof document === 'undefined') return;
-  document.querySelectorAll('[data-i18n]').forEach((el) => {
-    const term = el.getAttribute('data-i18n');
-    if (term) el.textContent = glossaryTerm(term, locale);
-  });
+  // Las guías (/guias, /ca/guies) tienen su propia versión en cada idioma:
+  // el idioma de la cuenta no las cambia.
+  if (document.body?.dataset.fixedLang) return;
+  // 2026-12-07: además de los `data-i18n` (glosario compartido con la app),
+  // se traduce TODA la página con el traductor de dom.js. Sin idioma
+  // explícito (null/undefined, p. ej. al cerrar sesión) se respeta el que ya
+  // tiene el visitante en este navegador. `fromAccount` = el idioma viene de
+  // las preferencias de la cuenta (app_config): no pisa una elección que el
+  // visitante acaba de hacer en esta página con el desplegable.
+  const explicit = locale === 'ca' || locale === 'es';
+  if (fromAccount && hasUserChosen()) return;
+  const target = explicit ? locale : (getStoredLanguage() ?? 'es');
+  return setSiteLanguage(target, { persist: explicit && !fromAccount });
 }

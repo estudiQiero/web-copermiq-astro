@@ -7,19 +7,32 @@ interface Props {
   title?: string;
   description?: string;
   noindex?: boolean;
+  // Páginas con su propia versión por idioma (las guías, /guias y /ca/guies):
+  // el idioma de la página es fijo (no depende de la traducción en el
+  // navegador) y se declaran sus equivalentes con hreflang.
+  lang?: 'es' | 'ca';
+  fixedLang?: boolean;
+  alternates?: { hreflang: string; href: string }[];
+  ogType?: string;
+  jsonLd?: object[];
 }
 
 const {
   title = 'Copermiq — App de facturación y gestión de clientes para autónomos',
   description = 'App de facturación y gestión de clientes para autónomos: presupuestos, facturas, IVA e IRPF y modelos para tu gestoría. Fácil de usar y libre de costes.',
   noindex = false,
+  lang = 'es',
+  fixedLang = false,
+  alternates = [],
+  ogType = 'website',
+  jsonLd = [],
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -28,7 +41,11 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
 
-    <meta property="og:type" content="website" />
+    {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={new URL(a.href, Astro.site)} />)}
+    {jsonLd.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:locale" content={lang === 'ca' ? 'ca_ES' : 'es_ES'} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={new URL('/images/copernico-mark.webp', Astro.site)} />
@@ -37,7 +54,9 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
     <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
     <link rel="apple-touch-icon" href="/icons/icon-192.png" />
-    <meta name="theme-color" content="#134430" />
+    <!-- Color del rebote/barra de Safari (Mac): solo acepta colores de tema oscuros;
+         #11A394 es el turquesa más claro que muestra (probado: 13AE9E y más claros, no). -->
+    <meta name="theme-color" content="#11A394" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -46,9 +65,14 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
       rel="stylesheet"
     />
   </head>
-  <body>
+  <body data-fixed-lang={fixedLang ? lang : undefined}>
     <slot />
     <AuthModal />
+    <script>
+      // Idioma elegido por el visitante (castellano/català) — ver src/i18n/dom.js
+      import { initSiteLanguage } from '../i18n/dom.js';
+      initSiteLanguage({ fixed: document.body.dataset.fixedLang || null });
+    </script>
     <CookieConsent />
   </body>
 </html>
