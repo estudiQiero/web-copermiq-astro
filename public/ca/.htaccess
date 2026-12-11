@@ -1,0 +1,5 @@
+# Errors dins de /ca/: pàgina 404 en català. Només ErrorDocument; les regles de
+# redirecció (HTTPS, sense www…) les continua aplicant el .htaccess de l'arrel.
+# /ca/ no té portada pròpia (la portada és única), per això també el 403.
+ErrorDocument 404 /ca/404/
+ErrorDocument 403 /ca/404/

@@ -27,7 +27,8 @@ export default defineConfig({
       // Google marcada "noindex" produce un error de Search Console
       // ("URL enviada marcada como noindex") y, sobre todo, Miq no quiere
       // que estas páginas se indexen (2026-08-20).
-      filter: (page) => !page.includes('/cuenta') && !page.includes('/privacidad'),
+      filter: (page) =>
+        !page.includes('/cuenta') && !page.includes('/privacidad') && !page.includes('/404'),
     }),
   ],
 });

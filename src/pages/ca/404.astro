@@ -1,0 +1,57 @@
+---
+// 404 en català (2026-12-11, a petició de Miq): les URL errònies que pengen de
+// /ca/ mostren aquesta pàgina i no la castellana. S'activa amb
+// public/ca/.htaccess (ErrorDocument 404 i 403 -> /ca/404/). L'idioma és fix
+// (fixedLang), com a les guies en català. noindex: no s'ha d'indexar.
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+---
+
+<Layout
+  title="Pàgina no trobada — Copermiq"
+  description="La pàgina que busques no existeix o ha canviat de lloc."
+  lang="ca"
+  fixedLang
+  noindex
+>
+  <Header />
+  <main class="not-found">
+    <p class="not-found-code">404</p>
+    <h1>No trobem aquesta pàgina</h1>
+    <p>L'adreça pot estar mal escrita o la pàgina ha canviat de lloc. Des d'aquí pots tornar a l'inici o veure les nostres guies per a autònoms.</p>
+    <div class="not-found-actions">
+      <a class="btn" href="/">Anar a l'inici</a>
+      <a class="btn btn-ghost" href="/ca/guies/" data-guides-link>Veure les guies</a>
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .not-found {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 96px 24px 120px;
+    text-align: center;
+  }
+  .not-found-code {
+    font-size: 5rem;
+    font-weight: 800;
+    line-height: 1;
+    margin: 0 0 12px;
+    color: var(--teal, #11a394);
+  }
+  .not-found h1 {
+    margin: 0 0 16px;
+  }
+  .not-found p {
+    margin: 0 0 28px;
+  }
+  .not-found-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+</style>
