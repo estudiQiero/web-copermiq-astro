@@ -104,11 +104,16 @@ jobs:
           SG_PORT: ${{ secrets.SG_PORT }}
           SG_USER: ${{ secrets.SG_USER }}
           SG_PATH: ${{ secrets.SG_PATH }}
-          DRY: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.dry_run == 'true' && '--dry-run' || '' }}
+          # Temporal: solo se sube de verdad en ejecucion manual con dry_run desmarcado.
+          # Los push a main hacen simulacion hasta que se revise y se active el despliegue automatico.
+          MODE: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.dry_run != 'true' && 'real' || 'dry' }}
         run: |
           # --delete borra en el servidor lo que ya no está en dist/ (páginas
           # eliminadas); se protegen las carpetas que gestiona SiteGround.
-          rsync -rltz --delete $DRY \
+          DRY="--dry-run"
+          [ "$MODE" = "real" ] && DRY=""
+          echo "Modo: $MODE"
+          rsync -rltzv --stats --delete $DRY \
             --exclude='.well-known' --exclude='cgi-bin' \
             --chmod=D755,F644 \
             -e "ssh -p $SG_PORT -i ~/.ssh/sg_key" \
