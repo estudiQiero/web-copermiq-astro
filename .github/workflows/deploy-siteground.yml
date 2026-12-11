@@ -61,10 +61,15 @@ jobs:
           SG_HOST: ${{ secrets.SG_HOST }}
           SG_PORT: ${{ secrets.SG_PORT }}
           SG_SSH_KEY: ${{ secrets.SG_SSH_KEY }}
+          SG_SSH_PASSPHRASE: ${{ secrets.SG_SSH_PASSPHRASE }}
         run: |
           install -m 700 -d ~/.ssh
           printf '%s\n' "$SG_SSH_KEY" > ~/.ssh/sg_key
           chmod 600 ~/.ssh/sg_key
+          # Si la clave tiene passphrase (SiteGround la obliga al generarla), se quita aqui, solo en el runner temporal
+          if [ -n "$SG_SSH_PASSPHRASE" ]; then
+            ssh-keygen -p -P "$SG_SSH_PASSPHRASE" -N "" -f ~/.ssh/sg_key
+          fi
           ssh-keyscan -p "$SG_PORT" "$SG_HOST" >> ~/.ssh/known_hosts
 
       - name: Diagnostico SSH (temporal)
