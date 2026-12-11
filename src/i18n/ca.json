@@ -451,5 +451,10 @@
  "Última conexión — auth.users.last_sign_in_at, misma fecha/hora que el propio usuario ve en su panel de Cuenta": "Última connexió — auth.users.last_sign_in_at, la mateixa data/hora que l'usuari veu al seu panell de Compte",
  "— Nicolás Copérnico, 1526": "— Nicolau Copèrnic, 1526",
  "“La moneda es el instrumento con el que se cuentan los precios de las cosas que se compran y venden.”": "“La moneda és l'instrument amb el qual es compten els preus de les coses que es compren i es venen.”",
- "Guías": "Guies"
+ "Guías": "Guies",
+ "Página no encontrada — Copermiq": "Pàgina no trobada — Copermiq",
+ "No encontramos esta página": "No trobem aquesta pàgina",
+ "La dirección puede estar mal escrita o la página ha cambiado de sitio. Desde aquí puedes volver al inicio o ver nuestras guías para autónomos.": "L'adreça pot estar mal escrita o la pàgina ha canviat de lloc. Des d'aquí pots tornar a l'inici o veure les nostres guies per a autònoms.",
+ "Ir al inicio": "Anar a l'inici",
+ "Ver las guías": "Veure les guies"
 }

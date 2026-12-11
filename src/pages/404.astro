@@ -1,0 +1,56 @@
+---
+// Página 404 (2026-12-11, a petición de Miq): al servir la web desde SiteGround
+// (Apache), una URL errónea o una carpeta sin index (p. ej. /images/) mostraba
+// la pantalla genérica "403 - Forbidden" del hosting. Con esta página y las
+// directivas ErrorDocument de public/.htaccess, esos casos acaban aquí.
+// noindex: no debe indexarse, y @astrojs/sitemap ya excluye /404 por defecto.
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout
+  title="Página no encontrada — Copermiq"
+  description="La página que buscas no existe o ha cambiado de sitio."
+  noindex
+>
+  <Header />
+  <main class="not-found">
+    <p class="not-found-code">404</p>
+    <h1>No encontramos esta página</h1>
+    <p>La dirección puede estar mal escrita o la página ha cambiado de sitio. Desde aquí puedes volver al inicio o ver nuestras guías para autónomos.</p>
+    <div class="not-found-actions">
+      <a class="btn" href="/">Ir al inicio</a>
+      <a class="btn btn-ghost" href="/guias/" data-guides-link>Ver las guías</a>
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .not-found {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 96px 24px 120px;
+    text-align: center;
+  }
+  .not-found-code {
+    font-size: 5rem;
+    font-weight: 800;
+    line-height: 1;
+    margin: 0 0 12px;
+    color: var(--teal, #11a394);
+  }
+  .not-found h1 {
+    margin: 0 0 16px;
+  }
+  .not-found p {
+    margin: 0 0 28px;
+  }
+  .not-found-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+</style>
