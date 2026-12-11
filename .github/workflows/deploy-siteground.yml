@@ -66,10 +66,23 @@ jobs:
           install -m 700 -d ~/.ssh
           printf '%s\n' "$SG_SSH_KEY" > ~/.ssh/sg_key
           chmod 600 ~/.ssh/sg_key
-          # Si la clave tiene passphrase (SiteGround la obliga al generarla), se quita aqui, solo en el runner temporal
-          if [ -n "$SG_SSH_PASSPHRASE" ]; then
-            ssh-keygen -p -P "$SG_SSH_PASSPHRASE" -N "" -f ~/.ssh/sg_key
+          # Diagnostico: la clave del secreto, esta cifrada (con passphrase)?
+          if sed '/^-----/d' ~/.ssh/sg_key | base64 -d 2>/dev/null | strings | grep -qE 'aes256-ctr|aes128-ctr|bcrypt'; then
+            echo "La clave de SG_SSH_KEY esta CIFRADA (tiene passphrase)"
+            CIFRADA=1
+          else
+            echo "La clave de SG_SSH_KEY NO tiene passphrase"
+            CIFRADA=0
           fi
+          echo "Lineas de la clave: $(wc -l < ~/.ssh/sg_key), cabecera: $(head -n1 ~/.ssh/sg_key | cut -c1-40)"
+          # Si tiene passphrase (SiteGround la obliga al generarla), se quita aqui, solo en el runner temporal
+          if [ "$CIFRADA" = "1" ]; then
+            if [ -z "$SG_SSH_PASSPHRASE" ]; then
+              echo "Falta el secreto SG_SSH_PASSPHRASE"; exit 1
+            fi
+            ssh-keygen -p -P "$SG_SSH_PASSPHRASE" -N "" -f ~/.ssh/sg_key || { echo "La passphrase de SG_SSH_PASSPHRASE no corresponde a la clave de SG_SSH_KEY"; exit 1; }
+          fi
+          ssh-keygen -l -f ~/.ssh/sg_key
           ssh-keyscan -p "$SG_PORT" "$SG_HOST" >> ~/.ssh/known_hosts
 
       - name: Diagnostico SSH (temporal)
