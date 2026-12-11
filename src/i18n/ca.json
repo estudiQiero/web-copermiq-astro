@@ -365,7 +365,7 @@
  "También podríamos compartir datos si nos lo exige la ley (por ejemplo, un requerimiento de la Agencia Tributaria o de un juzgado), pero nunca por iniciativa propia.": "També podríem compartir dades si ens ho exigeix la llei (per exemple, un requeriment de l'Agència Tributària o d'un jutjat), però mai per iniciativa pròpia.",
  "Te hemos enviado un email con un enlace para elegir una contraseña nueva.": "T'hem enviat un correu amb un enllaç per triar una contrasenya nova.",
  "Temas de color": "Temes de color",
- "Toda factura que emites queda registrada de forma inalterable: no se puede editar ni borrar, solo rectificarla. Cada factura lleva una numeración correlativa y una huella encadenada con la anterior, así que cualquier cambio se detecta. Función incluida en todos los planes, a partir de Basic. Copermiq no envía nada a Hacienda. Está pensado para trabajar junto a tu gestoría, y que ella tramite tus documentos.": "Tota factura que emets queda registrada de forma inalterable: no es pot editar ni esborrar, només rectificar-la. Cada factura porta una numeració correlativa i una empremta encadenada amb l'anterior, de manera que qualsevol canvi es detecta. Funció inclosa en tots els plans, a partir de Basic. Copermiq no envia res a Hisenda. Està pensat per treballar al costat de la teva gestoria, i que ella tramiti els teus documents.",
+ "Toda factura que emites queda registrada de forma inalterable: no se puede editar ni borrar, solo rectificarla. Cada factura lleva una numeración correlativa y una huella encadenada con la anterior. Función incluida en todos los planes, a partir de Basic. Copermiq no envía nada a Hacienda. Está pensado para trabajar junto a tu gestoría, y que ella tramite tus documentos.": "Tota factura que emets queda registrada de forma inalterable: no es pot editar ni esborrar, només rectificar-la. Cada factura porta una numeració correlativa i una empremta encadenada amb l'anterior. Funció inclosa en tots els plans, a partir de Basic. Copermiq no envia res a Hisenda. Està pensat per treballar al costat de la teva gestoria, i que ella tramiti els teus documents.",
  "Todo esto y la unión de mi nombre, Miq, generó una curiosa tercera conexión.": "Tot això i la unió del meu nom, Miq, va generar una curiosa tercera connexió.",
  "Todo lo de Pro": "Tot el de Pro",
  "Todo lo del plan Basic": "Tot el del pla Basic",
@@ -456,5 +456,7 @@
  "No encontramos esta página": "No trobem aquesta pàgina",
  "La dirección puede estar mal escrita o la página ha cambiado de sitio. Desde aquí puedes volver al inicio o ver nuestras guías para autónomos.": "L'adreça pot estar mal escrita o la pàgina ha canviat de lloc. Des d'aquí pots tornar a l'inici o veure les nostres guies per a autònoms.",
  "Ir al inicio": "Anar a l'inici",
- "Ver las guías": "Veure les guies"
+ "Ver las guías": "Veure les guies",
+ "Copermiq es un proyecto de": "Copermiq és un projecte de",
+ "App de facturación y gestión de clientes para autónomos": "App de facturació i gestió de clients per a autònoms"
 }
