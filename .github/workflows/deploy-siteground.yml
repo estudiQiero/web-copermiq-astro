@@ -67,6 +67,19 @@ jobs:
           chmod 600 ~/.ssh/sg_key
           ssh-keyscan -p "$SG_PORT" "$SG_HOST" >> ~/.ssh/known_hosts
 
+      - name: Diagnostico SSH (temporal)
+        continue-on-error: true
+        env:
+          SG_HOST: ${{ secrets.SG_HOST }}
+          SG_PORT: ${{ secrets.SG_PORT }}
+          SG_USER: ${{ secrets.SG_USER }}
+        run: |
+          echo "Huella de la clave que usa GitHub (debe coincidir con la de SiteGround):"
+          ssh-keygen -l -f ~/.ssh/sg_key || echo "La clave privada no se puede leer (formato roto o con passphrase)"
+          ssh-keygen -y -f ~/.ssh/sg_key | ssh-keygen -l -f - || true
+          echo "Longitud usuario: ${#SG_USER} / puerto: $SG_PORT"
+          ssh -v -p "$SG_PORT" -i ~/.ssh/sg_key -o BatchMode=yes -o IdentitiesOnly=yes "$SG_USER@$SG_HOST" true 2>&1 | grep -Ei "offering|authentications that can|permission denied|identity file|server accepts|no such identity|invalid format|load key" || true
+
       - name: Subir a SiteGround (rsync)
         env:
           SG_HOST: ${{ secrets.SG_HOST }}
